@@ -1,0 +1,1596 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Patte & Plume — Clinique Vétérinaire</title>
+  <meta name="description" content="Clinique vétérinaire moderne à Paris. Consultations, vaccinations, chirurgie et urgences pour vos compagnons." />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans:    ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui'],
+            display: ['"Bricolage Grotesque"', '"Plus Jakarta Sans"', 'ui-sans-serif'],
+            serif:   ['"Instrument Serif"', 'ui-serif', 'Georgia'],
+          },
+          colors: {
+            brand: {
+              50:'#EEFAF6', 100:'#D4F3E8', 200:'#A8E7D2', 300:'#74D5B7',
+              400:'#3FBE99', 500:'#1FA686', /* primary */
+              600:'#168A6E', 700:'#106B57', 800:'#0C4F42', 900:'#08332B',
+            },
+            alert: { 50:'#FFF4F2', 100:'#FFE4DE', 500:'#FB8E73', 600:'#F26F50', 700:'#D8553A' },
+            warm:  { 400:'#F4C2A1', 500:'#E89B73', 600:'#C97A52' },
+            cream: '#F6F1E6',
+            ink:   '#0A2A26',
+            ash:   '#2E3A38',
+            sand:  '#F2EAD6',
+            blush: '#F4C2A1',
+          },
+          boxShadow: {
+            soft:    '0 1px 2px rgba(10,42,38,.04), 0 10px 24px -12px rgba(10,42,38,.12)',
+            card:    '0 1px 2px rgba(10,42,38,.05), 0 22px 48px -22px rgba(10,42,38,.20)',
+            float:   '0 28px 70px -30px rgba(31,166,134,.55)',
+            medical: '0 1px 3px rgba(16,107,87,.06), 0 12px 32px -12px rgba(16,107,87,.18)',
+            alert:   '0 6px 24px -8px rgba(242,111,80,.28)',
+          },
+          fontSize: {
+            'eyebrow': ['0.72rem', { lineHeight:'1', letterSpacing:'0.18em', fontWeight:'700' }],
+            'caption': ['0.78rem', { lineHeight:'1.4' }],
+          },
+          borderRadius: { '4xl':'2rem', '5xl':'2.5rem', '6xl':'3rem' },
+          keyframes: {
+            mesh:   { '0%,100%':{transform:'translate(0,0) scale(1)'}, '50%':{transform:'translate(20px,-30px) scale(1.08)'} },
+            float:  { '0%,100%':{transform:'translateY(0px) rotate(var(--tw-rotate,0))'}, '50%':{transform:'translateY(-14px) rotate(var(--tw-rotate,0))'} },
+            kenburn:{ '0%':{transform:'scale(1)'}, '100%':{transform:'scale(1.08)'} },
+            marquee:{ '0%':{transform:'translateX(0)'}, '100%':{transform:'translateX(-50%)'} },
+            shimmer:{ '0%':{backgroundPosition:'-200% 0'}, '100%':{backgroundPosition:'200% 0'} },
+          },
+          animation: {
+            mesh1:   'mesh 14s ease-in-out infinite',
+            mesh2:   'mesh 18s ease-in-out infinite reverse',
+            mesh3:   'mesh 22s ease-in-out infinite',
+            float:   'float 6s ease-in-out infinite',
+            kenburn: 'kenburn 18s ease-in-out infinite alternate',
+            marquee: 'marquee 38s linear infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Preload LCP image -->
+  <link rel="preload" as="image" href="img/beagle-portrait.png" fetchpriority="high">
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <!-- Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+    body {
+      font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui;
+      color:#0A2A26;
+      background:#F6F1E6;
+      background-image:
+        radial-gradient(at 18% -5%, rgba(31,166,134,.06) 0%, transparent 45%),
+        radial-gradient(at 92% 8%, rgba(244,194,161,.10) 0%, transparent 40%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: rgba(31,166,134,.15);
+    }
+    /* Lang switcher — pill (mobile menu) */
+    .lang-btn { color: rgba(46,58,56,.55); transition: color .2s, background .2s; }
+    .lang-btn[aria-pressed="true"] { color:#106B57; background: rgba(31,166,134,.12); }
+    .lang-btn:hover { color:#1FA686; }
+
+    /* Lang switcher — dropdown (desktop header) */
+    #langSwitcher { position: relative; }
+    #langSwitcher .lang-toggle {
+      display: flex; align-items: center; gap: 0.4rem;
+      padding: 0.5rem 0.85rem; border-radius: 9999px;
+      color: #2E3A38; font-size: 0.82rem; font-weight: 600;
+      background: transparent;
+      transition: background .2s, color .2s;
+    }
+    #langSwitcher .lang-toggle:hover { background: rgba(31,166,134,.08); color: #106B57; }
+    #langSwitcher .lang-toggle[aria-expanded="true"] { background: rgba(31,166,134,.10); color: #106B57; }
+    #langSwitcher .lang-toggle .chev { transition: transform .25s ease; }
+    #langSwitcher .lang-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+    #langMenu {
+      position: absolute; right: 0; top: calc(100% + 0.5rem);
+      min-width: 11.5rem; background: white; border-radius: 1.1rem;
+      box-shadow: 0 1px 3px rgba(10,42,38,.06), 0 22px 48px -22px rgba(10,42,38,.22);
+      border: 1px solid rgba(0,0,0,.05); overflow: hidden;
+      opacity: 0; transform: translateY(-8px) scale(.98); pointer-events: none;
+      transition: opacity .22s ease, transform .22s ease;
+      z-index: 70;
+      padding: 0.3rem;
+    }
+    #langMenu.is-open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .lang-option {
+      width: 100%; padding: 0.6rem 0.75rem;
+      display: flex; align-items: center; gap: 0.7rem;
+      font-size: 0.88rem; font-weight: 600; color: #0A2A26;
+      transition: background .18s;
+      text-align: left; border-radius: 0.7rem;
+      background: transparent;
+    }
+    .lang-option:hover { background: rgba(31,166,134,.08); }
+    .lang-option[aria-pressed="true"] { background: rgba(31,166,134,.10); color: #106B57; }
+    .lang-option[aria-pressed="true"] .lang-check { opacity: 1; transform: scale(1); }
+    .lang-option .lang-check { opacity: 0; transform: scale(.6); transition: opacity .2s, transform .25s cubic-bezier(.34,1.56,.64,1); color: #1FA686; }
+    .lang-flag { font-size: 1.15rem; line-height: 1; width: 1.4rem; text-align: center; }
+    .font-display { font-family:'Bricolage Grotesque','Plus Jakarta Sans',ui-sans-serif; font-variation-settings: "opsz" 72; }
+    .font-serif-it { font-family:'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; }
+
+    h1,h2,h3 { font-family:'Bricolage Grotesque','Plus Jakarta Sans',ui-sans-serif; letter-spacing:-0.025em; }
+    h1 { letter-spacing:-0.045em; line-height:0.96; font-variation-settings:"opsz" 96; }
+    h2 { font-variation-settings:"opsz" 60; line-height:1.02; letter-spacing:-0.035em; }
+    h3 { font-variation-settings:"opsz" 24; letter-spacing:-0.015em; }
+
+    /* ---- Animated gradient mesh ---- */
+    .mesh-bg { position:absolute; inset:-15%; pointer-events:none; filter:blur(48px); opacity:.85; z-index:0; contain:layout paint; }
+    .mesh-blob { position:absolute; border-radius:9999px; }
+    @media (max-width:768px){ .mesh-bg{ opacity:.55; filter:blur(40px); } .mesh-bg .animate-mesh2,.mesh-bg .animate-mesh3{ animation:none; opacity:.4; } }
+
+    /* ---- Noise overlay ---- */
+    .noise::after{
+      content:''; position:absolute; inset:0; pointer-events:none; opacity:.06;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/></svg>");
+    }
+
+    /* ---- Nav ---- */
+    .nav-link { position:relative; }
+    .nav-link::after {
+      content:''; position:absolute; left:14px; right:14px; bottom:6px; height:2px; background:#1FA686;
+      transform:scaleX(0); transform-origin:left; transition:transform .25s ease; border-radius:2px;
+    }
+    .nav-link:hover::after, .nav-link.active::after { transform:scaleX(1); }
+
+    /* ---- Card lift + magnetic ---- */
+    .lift { transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease, border-color .3s ease; border:1px solid transparent; }
+    .lift:hover { transform: translateY(-4px); border-color: rgba(31,166,134,.22); box-shadow: 0 1px 2px rgba(10,42,38,.05), 0 28px 48px -20px rgba(31,166,134,.25); }
+    .lift:hover [data-lucide] { transform: scale(1.12) rotate(-3deg); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+
+    .magnetic { transition: transform .2s cubic-bezier(.2,.8,.2,1); will-change: transform; }
+
+    /* ---- Stethoscope vital beat (consultation card on hover) ---- */
+    @keyframes vitalBeat { 0%,100%{transform:scale(1)} 12%{transform:scale(1.10)} 22%{transform:scale(1)} 34%{transform:scale(1.06)} }
+    .card-consult:hover [data-lucide="stethoscope"]{ animation: vitalBeat 1.4s ease-in-out infinite; transform-origin:center; }
+
+    /* ---- ECG line under "Programme de soins" ---- */
+    @keyframes ecgPulse { 0%{stroke-dashoffset:400; opacity:.35} 60%{stroke-dashoffset:0; opacity:1} 100%{stroke-dashoffset:-400; opacity:.35} }
+    .ecg-line path { stroke-dasharray:400; stroke-dashoffset:400; animation: ecgPulse 3.6s ease-in-out infinite; }
+
+    /* ---- Team avatar refined hover ---- */
+    .team-card img { filter:saturate(.88); transition: filter .5s, transform .5s, box-shadow .5s; }
+    .team-card:hover img { filter:saturate(1.08); transform:scale(1.05); box-shadow: 0 0 0 6px rgba(31,166,134,.18); }
+    /* Paw print imprint on hover */
+    .team-card { position:relative; }
+    .team-card::before {
+      content:''; position:absolute; top:14px; right:14px; width:26px; height:26px;
+      background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231FA686'><circle cx='6' cy='11' r='2'/><circle cx='10' cy='6' r='2'/><circle cx='14' cy='6' r='2'/><circle cx='18' cy='11' r='2'/><path d='M7 17c0-3 2-5 5-5s5 2 5 5c0 2-1 4-5 4s-5-2-5-4z'/></svg>") no-repeat center/contain;
+      opacity:0; transform:scale(.5) rotate(-15deg); transition: opacity .4s ease, transform .55s cubic-bezier(.34,1.56,.64,1);
+      pointer-events:none;
+    }
+    .team-card:hover::before { opacity:.32; transform:scale(1) rotate(-15deg); }
+
+    /* ---- Word highlight ---- */
+    .word-mark { position:relative; display:inline-block; }
+    .word-mark svg { position:absolute; left:-4%; bottom:-12%; width:108%; height:.55em; pointer-events:none; }
+
+    /* ---- Image reveal mask ----
+       L'image est VISIBLE par défaut (no JS dep), le reveal n'est qu'un
+       enhancement scroll-driven sur navigateurs modernes (Chrome/Edge 115+) */
+    .reveal-img { clip-path: inset(0 0 0 0); }
+    @supports (animation-timeline: view()) {
+      .reveal-img {
+        animation: revealMask linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+      }
+      @keyframes revealMask {
+        from { clip-path: inset(0 100% 0 0); }
+        to   { clip-path: inset(0 0 0 0); }
+      }
+    }
+
+    /* ---- Ken burns ---- */
+    .kenburn img { animation: kenburn 18s ease-in-out infinite alternate; will-change: transform; backface-visibility:hidden; }
+    @keyframes kenburn { 0%{transform:scale(1) translate(0,0)} 100%{transform:scale(1.12) translate(-2%,-2%)} }
+    @media (max-width:768px){ .kenburn img{ animation:none; } }
+
+    /* ---- Paw float bg ---- */
+    .paw-bg-deco {
+      background-image:
+        radial-gradient(circle at 14% 20%, rgba(255,255,255,.08) 0 6px, transparent 7px),
+        radial-gradient(circle at 86% 78%, rgba(255,255,255,.08) 0 6px, transparent 7px);
+    }
+    @keyframes pawFloat { 0%,100%{transform:translateY(0) rotate(var(--r,0deg))} 50%{transform:translateY(-18px) rotate(var(--r,0deg))} }
+    .paw-deco { position:absolute; opacity:.10; color:#1FA686; animation: pawFloat 7s ease-in-out infinite; }
+
+    /* ---- Star ---- */
+    .stars i { width:16px; height:16px; }
+
+    /* ---- Inputs ---- */
+    .input {
+      width:100%; padding:.9rem 1rem; border:1px solid #E2E8E5; border-radius:14px; background:white;
+      transition: border-color .25s, box-shadow .25s, transform .15s; font-size:1rem; font-family:inherit;
+    }
+    .input:focus { outline:none; border-color:#1FA686; box-shadow:0 0 0 4px rgba(31,166,134,.15); transform: translateY(-1px); }
+    .input:user-invalid { border-color:#E5484D; animation: shakeX .35s ease-out; }
+    .input:user-valid:not(:placeholder-shown) { border-color: rgba(31,166,134,.5); }
+    @keyframes shakeX { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+    @keyframes slideInCheck { from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:translateY(0)} }
+    #formSuccess:not(.hidden) { animation: slideInCheck .5s cubic-bezier(.34,1.56,.64,1); }
+
+    /* ---- Focus visible global (teal ring) ---- */
+    :focus-visible {
+      outline: 2px solid #1FA686;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* ---- Scrollbar hide ---- */
+    .no-scrollbar::-webkit-scrollbar{display:none}
+    .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+
+    /* ---- Scroll progress bar (CSS scroll-driven w/ JS fallback) ---- */
+    #progress {
+      position: fixed; top:0; left:0; height:3px; width:0%;
+      background: linear-gradient(90deg,#3FBE99,#1FA686,#168A6E); z-index: 60;
+      box-shadow: 0 0 10px rgba(31,166,134,.6);
+    }
+    @supports (animation-timeline: scroll()) {
+      #progress { width:100%; transform:scaleX(0); transform-origin:left;
+        animation: progressGrow linear forwards; animation-timeline: scroll(root block); }
+      @keyframes progressGrow { from{transform:scaleX(0)} to{transform:scaleX(1)} }
+    }
+
+    /* ---- Sticky mobile RDV CTA ---- */
+    #stickyRdv {
+      transition: transform .35s cubic-bezier(.2,.7,.2,1);
+      padding-bottom: calc(0.875rem + env(safe-area-inset-bottom, 0px));
+    }
+    #stickyRdv.hidden-down { transform: translateY(120%); }
+
+    /* ---- Pet picker (radio cards) ---- */
+    .pet-option > div { transition: transform .35s cubic-bezier(.34,1.56,.64,1), border-color .25s, background .25s, box-shadow .25s; }
+    .pet-option input:checked + div { animation: petPop .55s cubic-bezier(.34,1.56,.64,1); }
+    .pet-option input:checked + div img { animation: petImgWobble .9s cubic-bezier(.34,1.56,.64,1); }
+    @keyframes petPop { 0%{transform:scale(.94)} 60%{transform:scale(1.04)} 100%{transform:scale(1)} }
+    @keyframes petImgWobble { 0%{transform:rotate(-6deg) scale(1)} 40%{transform:rotate(8deg) scale(1.1)} 70%{transform:rotate(-3deg) scale(1.04)} 100%{transform:rotate(0) scale(1)} }
+    .pet-option input:focus-visible + div { outline: 2px solid #1FA686; outline-offset: 3px; }
+
+    /* ---- Testimonial active state + dots ---- */
+    .test-dot {
+      position: relative;
+      width:8px; height:8px; border-radius:9999px; background: rgba(46,58,56,.18); transition: all .35s ease;
+      /* touch target étendu via pseudo-element (44x44 px min) */
+    }
+    .test-dot::before {
+      content:''; position:absolute;
+      top:50%; left:50%;
+      transform: translate(-50%,-50%);
+      width:44px; height:44px;
+    }
+    .test-dot.is-active { background:#1FA686; width:26px; }
+    #testimonialTrack > article { transition: transform .5s, opacity .5s, box-shadow .5s; opacity:.72; transform:scale(.97); }
+    #testimonialTrack > article.is-active { opacity:1; transform:scale(1); box-shadow: 0 1px 3px rgba(16,107,87,.08), 0 24px 48px -16px rgba(16,107,87,.22); }
+
+    /* ---- Magnetic RDV ripple ---- */
+    .btn-ripple { position:relative; overflow:hidden; }
+    .btn-ripple::after {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background: radial-gradient(circle at var(--rx,50%) var(--ry,50%), rgba(255,255,255,.45), transparent 50%);
+      opacity:0; transition: opacity .5s ease;
+    }
+    .btn-ripple:active::after { opacity:1; transition: opacity .1s; }
+
+    /* ---- Marquee ---- */
+    .marquee-track { display:flex; gap:3rem; animation: marquee 38s linear infinite; width:max-content; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ---- Mobile menu ---- */
+    #mobileMenu { overflow: hidden; transition: max-height .25s ease, opacity .2s ease, transform .2s ease; }
+    .menu-open   { max-height: 600px; transform: translateY(0); opacity:1; pointer-events:auto; }
+    .menu-closed { max-height: 0;     transform: translateY(-10px); opacity:0; pointer-events:none; }
+
+    img { background:#EEFAF6; }
+
+    /* ---- Pet picker : icônes plus petites sur très petit mobile ---- */
+    @media (max-width: 359px) {
+      #petPicker .w-14 { width: 2.75rem; height: 2.75rem; }
+      #petPicker { gap: 0.375rem; }
+    }
+
+    /* ---- Stats À propos : évite le cramped sur 320px ---- */
+    @media (max-width: 359px) {
+      .stat-num { font-size: clamp(1.75rem, 9vw, 3rem) !important; }
+    }
+
+    /* ---- Marquee size mobile ---- */
+    @media (max-width: 479px) {
+      .marquee-track { font-size: 1.1rem; gap: 2rem; }
+    }
+
+    /* ---- Newsletter footer input iOS fix ---- */
+    footer input[type="email"] { font-size: 1rem; }
+
+    /* ---- Hero hero right composition : polaroid hidden below sm ---- */
+    /* déjà hidden md:block — on garde ---- */
+
+    /* ---- Floating card : ne déborde pas sur 320px ---- */
+    @media (max-width: 374px) {
+      .animate-float.absolute { left: 0 !important; right: auto; max-width: calc(100vw - 2rem); }
+    }
+
+    /* ---- stickyRdv : ajuste bottom sur très petits écrans ---- */
+    @media (max-width: 374px) {
+      #stickyRdv { inset-inline: 0.5rem; border-radius: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+      [data-aos]{ transform:none!important; opacity:1!important }
+      .mesh-bg,.paw-deco,.kenburn img,.marquee-track,.float,.animate-float,.animate-pulse { animation:none!important; }
+      .reveal-img { clip-path: inset(0 0 0 0) !important; }
+      .lift:hover, .tilt:hover .tilt-img { transform:none !important; }
+      .lift:hover [data-lucide] { transform:none !important; }
+    }
+
+    /* Custom big hero type */
+    .hero-h1 { font-size: clamp(2.2rem, 6.2vw, 5.4rem); line-height: 0.96; }
+
+    /* Section headings fluid */
+    .section-h2 { font-size: clamp(2rem, 5vw, 3.4rem); }
+
+    /* Tilt card */
+    .tilt { transform-style: preserve-3d; transition: transform .4s ease; }
+    .tilt:hover .tilt-img { transform: translateZ(20px) scale(1.04); }
+    .tilt-img { transition: transform .5s ease; }
+  </style>
+</head>
+<body class="antialiased">
+
+<!-- Scroll progress -->
+<div id="progress"></div>
+
+<!-- ====================================================== HEADER -->
+<header class="sticky top-0 z-50 bg-cream/80 backdrop-blur-xl border-b border-ink/5">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="h-[72px] flex items-center justify-between gap-6">
+      <a href="#accueil" class="flex items-center gap-2.5 group" aria-label="Patte & Plume — accueil">
+        <span class="relative inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-brand-500 text-white shadow-soft">
+          <i data-lucide="paw-print" class="w-5 h-5"></i>
+        </span>
+        <span class="font-display font-extrabold tracking-tight text-[1.18rem] text-ink">Patte<span class="text-brand-600"> & </span>Plume</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1 text-[0.92rem] font-medium text-ash whitespace-nowrap" aria-label="Navigation principale">
+        <a href="#accueil"     class="nav-link active px-3.5 py-2 rounded-full" data-i18n="nav.home">Accueil</a>
+        <a href="#services"    class="nav-link px-3.5 py-2 rounded-full" data-i18n="nav.services">Services</a>
+        <a href="#apropos"     class="nav-link px-3.5 py-2 rounded-full" data-i18n="nav.about">À propos</a>
+        <a href="#equipe"      class="nav-link px-3.5 py-2 rounded-full" data-i18n="nav.team">Équipe</a>
+        <a href="#temoignages" class="nav-link px-3.5 py-2 rounded-full" data-i18n="nav.testimonials">Témoignages</a>
+        <a href="#contact"     class="nav-link px-3.5 py-2 rounded-full" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <!-- Language switcher (dropdown) -->
+      <div id="langSwitcher" class="hidden md:block">
+        <button id="langToggleBtn" type="button" class="lang-toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="langMenu" aria-label="Choisir la langue">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="langCurrentLabel">FR</span>
+          <svg class="chev w-3 h-3 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div id="langMenu" role="listbox" aria-label="Choisir une langue">
+          <button data-lang="fr" type="button" class="lang-option" role="option" aria-pressed="true">
+            <span class="lang-flag" aria-hidden="true">🇫🇷</span>
+            <span class="flex-1">Français</span>
+            <svg class="lang-check w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+          <button data-lang="en" type="button" class="lang-option" role="option" aria-pressed="false">
+            <span class="lang-flag" aria-hidden="true">🇬🇧</span>
+            <span class="flex-1">English</span>
+            <svg class="lang-check w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+          <button data-lang="es" type="button" class="lang-option" role="option" aria-pressed="false">
+            <span class="lang-flag" aria-hidden="true">🇪🇸</span>
+            <span class="flex-1">Español</span>
+            <svg class="lang-check w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden md:flex items-center gap-1 text-ash/70">
+          <a href="#" aria-label="Instagram" class="w-11 h-11 grid place-items-center rounded-full hover:bg-brand-50 hover:text-brand-700 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook" class="w-11 h-11 grid place-items-center rounded-full hover:bg-brand-50 hover:text-brand-700 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="TikTok" class="w-11 h-11 grid place-items-center rounded-full hover:bg-brand-50 hover:text-brand-700 transition">
+            <i data-lucide="music-2" class="w-4 h-4"></i>
+          </a>
+        </div>
+        <a href="#contact" class="magnetic btn-ripple hidden sm:inline-flex items-center gap-2 bg-ink hover:bg-brand-700 text-white font-semibold text-[0.92rem] pl-5 pr-4 py-2.5 rounded-full shadow-soft transition">
+          <span data-i18n="nav.cta">Prendre RDV</span>
+          <span class="hidden md:inline ml-1 text-brand-300 font-normal text-[0.78rem]">4,9★</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#contact" class="sm:hidden inline-flex items-center gap-1.5 bg-ink hover:bg-brand-700 text-white font-semibold text-[0.82rem] pl-3.5 pr-3 py-2 rounded-full shadow-soft transition">
+          <span data-i18n="nav.cta.short">RDV</span> <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+        <button id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" class="lg:hidden w-10 h-10 grid place-items-center rounded-full bg-white border border-black/5 shadow-soft">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="lg:hidden menu-closed transition-all duration-200 pb-5">
+      <nav class="flex flex-col gap-1 text-sm font-medium text-ash bg-white rounded-3xl p-3 shadow-card border border-black/5">
+        <a href="#accueil"     class="px-4 py-3 rounded-2xl hover:bg-brand-50" data-i18n="nav.home">Accueil</a>
+        <a href="#services"    class="px-4 py-3 rounded-2xl hover:bg-brand-50" data-i18n="nav.services">Services</a>
+        <a href="#apropos"     class="px-4 py-3 rounded-2xl hover:bg-brand-50" data-i18n="nav.about">À propos</a>
+        <a href="#equipe"      class="px-4 py-3 rounded-2xl hover:bg-brand-50" data-i18n="nav.team">Équipe</a>
+        <a href="#temoignages" class="px-4 py-3 rounded-2xl hover:bg-brand-50" data-i18n="nav.testimonials">Témoignages</a>
+        <a href="#contact"     class="px-4 py-3 rounded-2xl hover:bg-brand-50" data-i18n="nav.contact">Contact</a>
+        <div class="flex items-center justify-center gap-1.5 mt-2 mb-1 text-[0.72rem] font-semibold" role="group" aria-label="Langue">
+          <button data-lang="fr" class="lang-btn px-2 py-1 rounded-md" aria-pressed="true">FR</button>
+          <span class="text-ash/25">·</span>
+          <button data-lang="en" class="lang-btn px-2 py-1 rounded-md" aria-pressed="false">EN</button>
+          <span class="text-ash/25">·</span>
+          <button data-lang="es" class="lang-btn px-2 py-1 rounded-md" aria-pressed="false">ES</button>
+        </div>
+        <a href="#contact"     class="mt-1 px-4 py-3 rounded-2xl bg-brand-700 hover:bg-brand-600 text-white text-center font-semibold" data-i18n="nav.cta">Prendre RDV</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="accueil">
+
+  <!-- ====================================================== HERO -->
+  <section class="relative overflow-hidden noise">
+    <!-- Animated gradient mesh -->
+    <div class="mesh-bg" aria-hidden="true">
+      <div class="mesh-blob bg-brand-200 w-[480px] h-[480px] top-[-10%] left-[-8%] animate-mesh1"></div>
+      <div class="mesh-blob bg-blush     w-[420px] h-[420px] top-[20%] right-[-10%] animate-mesh2 opacity-60"></div>
+      <div class="mesh-blob bg-brand-100 w-[560px] h-[560px] bottom-[-20%] left-[30%] animate-mesh3"></div>
+      <div class="mesh-blob bg-sand      w-[360px] h-[360px] bottom-[10%] right-[18%] animate-mesh1 opacity-70"></div>
+    </div>
+
+    <!-- Floating paws decorations -->
+    <i data-lucide="paw-print" class="paw-deco w-12 h-12 left-[6%]  top-[18%]" style="--r:-18deg; animation-delay:.2s"></i>
+    <i data-lucide="paw-print" class="paw-deco w-10 h-10 left-[12%] bottom-[14%]" style="--r:16deg; animation-delay:1.1s"></i>
+    <i data-lucide="paw-print" class="paw-deco w-14 h-14 right-[4%] top-[26%]" style="--r:12deg; animation-delay:.7s; opacity:.07"></i>
+
+    <div class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-10 lg:pt-14 pb-24 lg:pb-36">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+        <!-- LEFT -->
+        <div class="lg:col-span-6 order-2 lg:order-1" data-aos="fade-up">
+          <span class="inline-flex items-center gap-2 bg-white/80 backdrop-blur border border-brand-200/60 text-brand-800 text-xs font-semibold px-3 py-1.5 rounded-full shadow-soft">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></span>
+            <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+            <span data-i18n="hero.badge">Clinique certifiée — Ordre des Vétérinaires</span>
+          </span>
+
+          <h1 class="hero-h1 mt-6 font-extrabold text-ink">
+            <span data-i18n="hero.h1.l1">Soins vétérinaires d'</span><span class="word-mark text-brand-800"><span data-i18n="hero.h1.exception">exception</span>
+              <svg viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M2 12 C 60 2, 160 2, 218 10" stroke="#1FA686" stroke-width="4" stroke-linecap="round" fill="none" opacity=".55"/>
+              </svg>
+            </span>
+            <br/><span data-i18n="hero.h1.l2">pour vos </span><span class="font-serif-it text-brand-700 italic" data-i18n="hero.h1.companions">compagnons.</span>
+          </h1>
+
+          <p class="mt-7 text-lg text-ash/80 max-w-xl leading-relaxed" data-i18n="hero.subtitle">
+            Une équipe de vétérinaires passionnés et un plateau médical de pointe — pour des soins doux, rigoureux et profondément humains.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#contact" class="magnetic btn-ripple group inline-flex items-center gap-2 bg-ink hover:bg-brand-700 text-white font-semibold px-6 py-3.5 rounded-full shadow-float transition">
+              <span data-i18n="hero.btn.primary">Prendre rendez-vous</span>
+              <span class="w-7 h-7 grid place-items-center rounded-full bg-brand-700 group-hover:translate-x-0.5 transition"><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+            </a>
+            <a href="#services" class="magnetic inline-flex items-center gap-2 bg-white/80 backdrop-blur hover:bg-white text-ink font-semibold px-6 py-3.5 rounded-full border border-ink/8 shadow-soft transition">
+              <i data-lucide="play-circle" class="w-4 h-4 text-brand-600"></i>
+              <span data-i18n="hero.btn.secondary">Découvrir la clinique</span>
+            </a>
+          </div>
+
+          <!-- Trust row -->
+          <div class="mt-10 flex items-center gap-6 flex-wrap">
+            <div class="flex -space-x-3">
+              <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=120&q=70" alt="" class="w-10 h-10 rounded-full border-2 border-cream object-cover" loading="lazy" decoding="async" width="40" height="40"/>
+              <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=120&q=70" alt="" class="w-10 h-10 rounded-full border-2 border-cream object-cover" loading="lazy" decoding="async" width="40" height="40"/>
+              <img src="https://images.unsplash.com/photo-1612531386530-97286d97c2d2?auto=format&fit=crop&w=120&q=70" alt="" class="w-10 h-10 rounded-full border-2 border-cream object-cover" loading="lazy" decoding="async" width="40" height="40"/>
+              <span class="w-10 h-10 rounded-full bg-brand-500 text-white text-xs font-bold grid place-items-center border-2 border-cream">+8</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-1 text-amber-500 stars" aria-label="Note 4,9 sur 5">
+                <i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i>
+                <span class="ml-1.5 text-ink font-semibold text-sm">4,9/5</span>
+              </div>
+              <p class="text-xs text-ash/75 mt-0.5"><span data-i18n="hero.rating.label">Note moyenne sur 1&nbsp;240 avis</span> <span class="text-ash/70">· via Google&nbsp;Maps</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: stacked photo composition -->
+        <div class="lg:col-span-6 order-1 lg:order-2 relative" data-aos="fade-left" data-aos-delay="120">
+          <div class="relative aspect-[4/5] lg:aspect-[5/6] rounded-[2.5rem] overflow-hidden shadow-card kenburn">
+            <img
+              src="img/beagle-portrait.png"
+              alt="Beagle souriant sur la table d'examen, regard direct"
+              class="w-full h-full object-cover"
+              loading="eager"
+              fetchpriority="high"
+              decoding="sync"
+              width="800" height="1000" />
+            <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink/40 via-ink/10 to-transparent"></div>
+            <!-- Live dot -->
+            <div class="absolute top-5 left-5 inline-flex items-center gap-2 bg-white/80 backdrop-blur text-ink text-xs font-semibold px-3 py-1.5 rounded-full">
+              <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> <span data-i18n="hero.live">En direct · Clinique ouverte</span>
+            </div>
+          </div>
+
+          <!-- Floating next-appointment card -->
+          <div class="absolute left-3 sm:-left-8 bottom-8 bg-white rounded-2xl p-4 shadow-medical flex items-center gap-3 max-w-[260px] animate-float" data-aos="zoom-in" data-aos-delay="320">
+            <div class="w-11 h-11 rounded-xl bg-brand-50 grid place-items-center text-brand-700">
+              <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-[0.7rem] uppercase tracking-wider font-semibold text-ash/75" data-i18n="hero.next.eyebrow">Prochain créneau</p>
+              <p class="text-sm font-bold text-ink" data-i18n="hero.next.value">Aujourd'hui · 14h30</p>
+            </div>
+          </div>
+
+          <!-- Small pet thumbnail -->
+          <div class="hidden md:block absolute -top-6 -right-4 w-36 h-44 rounded-3xl overflow-hidden border-[6px] border-cream shadow-card rotate-[6deg]" data-aos="fade-down" data-aos-delay="220">
+            <img src="img/vet-tablet.png" alt="Vétérinaire consultant une tablette à côté d'un Shih Tzu" class="w-full h-full object-cover" loading="lazy" fetchpriority="low" decoding="async" width="144" height="176"/>
+          </div>
+
+          <!-- Floating chip top right -->
+          <div class="absolute -bottom-4 right-6 sm:right-10 bg-ink text-cream text-xs font-bold uppercase tracking-wider px-3.5 py-2 rounded-full shadow-float flex items-center gap-1.5" data-aos="fade-up" data-aos-delay="380">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-300"></i>
+            <span data-i18n="hero.chip">Nouveau · Téléconsultation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom marquee -->
+    <div class="relative bg-ink text-cream/95 overflow-hidden py-4 border-y border-brand-700/40">
+      <div class="marquee-track text-2xl sm:text-3xl font-display font-semibold">
+        <!-- twice for seamless -->
+        <span class="flex items-center gap-12 px-6">
+          <span data-i18n="marquee.compassion">Compassion</span><i data-lucide="paw-print" class="w-6 h-6 text-brand-400"></i>
+          <span data-i18n="marquee.expertise">Expertise médicale</span><i data-lucide="paw-print" class="w-6 h-6 text-brand-400"></i>
+          <span data-i18n="marquee.kindness">Bienveillance</span><i data-lucide="paw-print" class="w-6 h-6 text-brand-400"></i>
+          <a href="tel:+33612345678" class="hover:text-alert-500 transition" data-i18n="marquee.emergency">Urgences 7j/7</a><i data-lucide="paw-print" class="w-6 h-6 text-brand-400"></i>
+          <span class="font-serif-it text-brand-300" data-i18n="marquee.love">— et beaucoup d'amour</span><i data-lucide="paw-print" class="w-6 h-6 text-brand-400"></i>
+        </span>
+        <span class="flex items-center gap-12 px-6" aria-hidden="true">
+          <span data-i18n="marquee.compassion">Compassion</span><i data-lucide="paw-print" class="w-6 h-6 text-brand-400"></i>
+          <span data-i18n="marquee.expertise">Expertise médicale</span><i data-lucide="paw-print" class="w-6 h-6 text-brand-400"></i>
+          <span data-i18n="marquee.kindness">Bienveillance</span><i data-lucide="paw-print" class="w-6 h-6 text-brand-400"></i>
+          <span data-i18n="marquee.emergency">Urgences 7j/7</span><i data-lucide="paw-print" class="w-6 h-6 text-brand-400"></i>
+          <span class="font-serif-it text-brand-300" data-i18n="marquee.love">— et beaucoup d'amour</span><i data-lucide="paw-print" class="w-6 h-6 text-brand-400"></i>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== SERVICES -->
+  <section id="services" class="relative py-28 lg:py-40 overflow-hidden">
+    <i data-lucide="paw-print" class="paw-deco w-20 h-20 right-[3%]  top-[8%]"  style="--r:-22deg"></i>
+    <i data-lucide="paw-print" class="paw-deco w-14 h-14 left-[4%]   bottom-[10%]" style="--r:18deg"></i>
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 relative">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-16 lg:mb-20" data-aos="fade-up">
+        <div>
+          <span class="text-brand-700 text-xs font-bold uppercase tracking-[0.18em]" data-i18n="services.eyebrow">Nos services</span>
+          <h2 class="section-h2 mt-3 font-extrabold text-ink max-w-2xl leading-[0.98]">
+            <span data-i18n="services.h2.l1">Tout pour la santé</span><br/><span data-i18n="services.h2.l2">de votre </span><span class="text-brand-700" data-i18n="services.h2.companion">compagnon</span>
+          </h2>
+        </div>
+        <p class="lg:max-w-sm text-ash/75 text-[1.02rem]" data-i18n="services.intro">De la visite annuelle aux chirurgies complexes — un parcours de soin pensé pour eux, et pour vous.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 lg:gap-8">
+
+        <!-- BIG TEAL CARD -->
+        <article class="lg:col-span-7 relative rounded-[2rem] overflow-hidden bg-gradient-to-br from-brand-600 via-brand-500 to-brand-700 text-white p-8 sm:p-10 lg:p-12 paw-bg-deco lift" data-aos="fade-right">
+          <div class="grid sm:grid-cols-5 gap-8 items-center relative z-10">
+            <div class="sm:col-span-3">
+              <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur text-white text-xs font-semibold px-3 py-1.5 rounded-full">
+                <i data-lucide="syringe" class="w-3.5 h-3.5"></i> <span data-i18n="services.big.chip">Programme tout-en-un</span>
+              </span>
+              <h3 class="mt-5 text-3xl sm:text-[2.3rem] font-extrabold leading-[1.02]">
+                <span data-i18n="services.big.h3.l1">Programme de soins</span><br/><span data-i18n="services.big.h3.l2">pour tous les animaux</span>
+              </h3>
+              <svg class="ecg-line mt-4 w-44 h-7 text-brand-200" viewBox="0 0 200 40" fill="none" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+                <path d="M0 20 L40 20 L48 8 L56 32 L64 14 L72 26 L80 20 L200 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <p class="mt-3 text-white/85 leading-relaxed" data-i18n="services.big.text">Un abonnement annuel transparent : visites incluses, vaccins, bilans seniors, conseils nutrition et accès prioritaire aux urgences.</p>
+              <div class="mt-7 flex flex-wrap gap-3">
+                <a href="#contact" class="magnetic inline-flex items-center gap-2 bg-white text-brand-700 font-semibold px-5 py-3 rounded-full hover:bg-cream transition">
+                  <span data-i18n="services.big.btn1">Découvrir le programme</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="#services" class="inline-flex items-center gap-2 text-white/90 hover:text-white font-semibold px-3 py-3" data-i18n="services.big.btn2">Voir les tarifs</a>
+              </div>
+            </div>
+            <div class="sm:col-span-2 tilt">
+              <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-float tilt-img">
+                <img
+                  src="img/vet-cat-persian.png"
+                  alt="Vétérinaire auscultant un chat persan gris au stéthoscope"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                  fetchpriority="low"
+                  decoding="async"
+                  width="800" height="1000" />
+              </div>
+            </div>
+          </div>
+          <i data-lucide="paw-print" class="absolute -bottom-6 -right-6 w-40 h-40 text-white/10"></i>
+        </article>
+
+        <!-- MINI CARDS -->
+        <div class="lg:col-span-5 grid sm:grid-cols-2 gap-5">
+          <article class="card-consult bg-white rounded-3xl p-6 shadow-medical lift" data-aos="fade-up" data-aos-delay="50">
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center mb-5">
+              <i data-lucide="stethoscope" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-lg text-ink" data-i18n="services.consult.title">Consultation</h3>
+            <p class="text-sm text-ash/75 mt-2 leading-relaxed" data-i18n="services.consult.text">Bilan de santé complet et suivi longitudinal.</p>
+            <a href="#contact?motif=Consultation" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:gap-2 transition-all"><span data-i18n="services.consult.cta">En savoir plus</span> <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+          </article>
+          <article class="bg-white rounded-3xl p-6 shadow-medical lift" data-aos="fade-up" data-aos-delay="120">
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center mb-5">
+              <i data-lucide="syringe" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-lg text-ink" data-i18n="services.vacc.title">Vaccination</h3>
+            <p class="text-sm text-ash/75 mt-2 leading-relaxed" data-i18n="services.vacc.text">Calendrier sur-mesure et rappels SMS automatiques.</p>
+            <a href="#contact?motif=Vaccination" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:gap-2 transition-all"><span data-i18n="services.consult.cta">En savoir plus</span> <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+          </article>
+          <article class="bg-white rounded-3xl p-6 shadow-medical lift" data-aos="fade-up" data-aos-delay="190">
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center mb-5">
+              <i data-lucide="scissors" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-lg text-ink" data-i18n="services.surgery.title">Chirurgie</h3>
+            <p class="text-sm text-ash/75 mt-2 leading-relaxed" data-i18n="services.surgery.text">Bloc moderne, anesthésie surveillée, hospitalisation.</p>
+            <p class="text-xs text-ash/75 mt-1" data-i18n="services.surgery.info">Devis gratuit · Paiement en 3×</p>
+            <a href="#contact?motif=Chirurgie" class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:gap-2 transition-all"><span data-i18n="services.surgery.cta">Demander un devis</span> <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+          </article>
+          <article class="bg-gradient-to-br from-alert-500 to-alert-600 text-white rounded-3xl p-6 shadow-alert lift relative overflow-hidden" data-aos="fade-up" data-aos-delay="260">
+            <div class="w-12 h-12 rounded-2xl bg-white/15 text-white grid place-items-center mb-5">
+              <i data-lucide="siren" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-lg" data-i18n="services.urgent.title">Urgences 7j/7</h3>
+            <p class="text-sm text-white/85 mt-2 leading-relaxed" data-i18n="services.urgent.text">Équipe d'astreinte joignable jour et nuit.</p>
+            <a href="tel:+33612345678" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-white bg-white/15 hover:bg-white/25 px-3.5 py-1.5 rounded-full transition-all">
+              <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+              06 12 34 56 78 <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+            </a>
+            <div class="absolute -bottom-6 -right-6 w-28 h-28 rounded-full bg-white/10"></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== À PROPOS -->
+  <section id="apropos" class="relative py-28 lg:py-40 bg-cream overflow-hidden">
+    <i data-lucide="paw-print" class="paw-deco w-20 h-20 right-[10%] top-[8%]"  style="--r:14deg"></i>
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+        <!-- Image stack -->
+        <div class="lg:col-span-5 relative" data-aos="fade-right">
+          <!-- Main image with mask reveal -->
+          <div class="relative aspect-[4/5] rounded-[2.25rem] overflow-hidden shadow-card kenburn">
+            <img
+              class="reveal-img w-full h-full object-cover"
+              src="img/team-duo.png"
+              alt="Deux vétérinaires souriants avec un Golden Retriever et un chat gris"
+              loading="lazy"
+              fetchpriority="low"
+              decoding="async"
+              width="800" height="1000" />
+          </div>
+          <div class="hidden sm:block absolute -bottom-10 -right-6 w-48 h-48 rounded-3xl overflow-hidden shadow-card border-[6px] border-cream rotate-[-6deg]">
+            <img src="img/clinic-facade.png" alt="Façade lumineuse de la clinique Patte & Plume" class="w-full h-full object-cover" loading="lazy" fetchpriority="low" decoding="async" width="192" height="192"/>
+          </div>
+          <!-- Sticker badge -->
+          <div class="absolute -top-6 -left-6 w-28 h-28 bg-brand-500 text-white rounded-full grid place-items-center text-center shadow-float animate-float">
+            <div>
+              <p class="font-display text-2xl font-extrabold leading-none">15</p>
+              <p class="text-[0.6rem] uppercase tracking-widest mt-1" data-i18n="about.sticker">ans déjà</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text + stats -->
+        <div class="lg:col-span-7" data-aos="fade-left">
+          <span class="text-brand-700 text-xs font-bold uppercase tracking-[0.18em]" data-i18n="about.eyebrow">À propos</span>
+          <h2 class="section-h2 mt-3 font-extrabold text-ink leading-[1] max-w-xl">
+            <span data-i18n="about.h2.l1">15 ans à prendre soin de vos </span><span class="font-serif-it italic text-brand-600" data-i18n="about.h2.friends">meilleurs amis.</span>
+          </h2>
+          <p class="mt-6 text-ash/80 leading-relaxed text-[1.04rem] max-w-xl" data-i18n="about.text">
+            Fondée par la Dr. Camille Roux en 2010, la clinique Patte & Plume réunit une équipe pluridisciplinaire — médecine interne, chirurgie, dentisterie, comportement — au service d'une médecine vétérinaire douce, rigoureuse et profondément humaine.
+          </p>
+
+          <ul class="mt-7 grid sm:grid-cols-2 gap-3 text-sm">
+            <li class="flex items-center gap-2 text-ash"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600"></i> <span data-i18n="about.list.1">Hospitalisation à la journée</span></li>
+            <li class="flex items-center gap-2 text-ash"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600"></i> <span data-i18n="about.list.2">Imagerie numérique sur place</span></li>
+            <li class="flex items-center gap-2 text-ash"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600"></i> <span data-i18n="about.list.3">Laboratoire d'analyses interne</span></li>
+            <li class="flex items-center gap-2 text-ash"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600"></i> <span data-i18n="about.list.4">Espaces séparés chiens/chats</span></li>
+          </ul>
+
+          <!-- Stats -->
+          <div class="mt-10 grid grid-cols-3 gap-4 sm:gap-6">
+            <div class="rounded-3xl bg-white p-5 sm:p-6 shadow-soft lift">
+              <p class="stat-num font-display text-4xl sm:text-5xl font-extrabold text-brand-600 tracking-tight" data-counter="15">0</p>
+              <p class="text-xs sm:text-sm text-ash/70 mt-1 font-medium" data-i18n="about.stat1" data-i18n-html="true">Années<br/>d'expérience</p>
+            </div>
+            <div class="rounded-3xl bg-white p-5 sm:p-6 shadow-soft lift">
+              <p class="stat-num font-display text-4xl sm:text-5xl font-extrabold text-brand-600 tracking-tight"><span data-counter="24">0</span>k+</p>
+              <p class="text-xs sm:text-sm text-ash/70 mt-1 font-medium" data-i18n="about.stat2" data-i18n-html="true">Animaux<br/>soignés</p>
+            </div>
+            <div class="rounded-3xl bg-white p-5 sm:p-6 shadow-soft lift">
+              <p class="stat-num font-display text-4xl sm:text-5xl font-extrabold text-brand-600 tracking-tight"><span data-counter="98">0</span>%</p>
+              <p class="text-xs sm:text-sm text-ash/70 mt-1 font-medium" data-i18n="about.stat3" data-i18n-html="true">Taux de<br/>satisfaction</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== ÉQUIPE -->
+  <section id="equipe" class="py-28 lg:py-40 relative overflow-hidden">
+    <i data-lucide="paw-print" class="paw-deco w-16 h-16 left-[5%]  top-[6%]"   style="--r:-18deg"></i>
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 relative">
+      <div class="text-center max-w-2xl mx-auto" data-aos="fade-up">
+        <span class="text-brand-700 text-xs font-bold uppercase tracking-[0.18em]" data-i18n="team.eyebrow">Notre équipe</span>
+        <h2 class="section-h2 mt-3 font-extrabold text-ink leading-[1]"><span data-i18n="team.h2.l1">Des visages que vos animaux </span><span class="text-brand-700" data-i18n="team.h2.know">connaissent</span></h2>
+        <p class="mt-5 text-ash/75 text-[1.02rem]" data-i18n="team.intro">Quatre vétérinaires, douze auxiliaires de santé animale, une seule philosophie — la médecine au service du bien-être.</p>
+      </div>
+
+      <div class="mt-20 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- TeamCard 1 -->
+        <article class="team-card group bg-white rounded-3xl p-6 shadow-medical lift text-center" data-aos="fade-up">
+          <div class="relative w-32 h-32 mx-auto overflow-hidden rounded-full">
+            <div class="absolute inset-0 rounded-full bg-brand-100"></div>
+            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=400&q=80" alt="Dr. Camille Roux" class="relative w-32 h-32 rounded-full object-cover ring-4 ring-cream group-hover:scale-110 transition duration-500" loading="lazy" decoding="async" width="128" height="128"/>
+          </div>
+          <h3 class="mt-5 font-bold text-lg text-ink">Dr. Camille Roux</h3>
+          <p class="text-brand-700 text-sm font-semibold" data-i18n="team.m1.spec">Médecine interne · Direction</p>
+          <p class="mt-3 text-sm text-ash/75 leading-relaxed" data-i18n="team.m1.bio">Diplômée d'Alfort, passionnée par la médecine féline.</p>
+          <div class="mt-4 flex justify-center gap-2 text-ash/75">
+            <a href="#" aria-label="Linkedin" class="w-11 h-11 grid place-items-center rounded-full hover:bg-brand-50 hover:text-brand-700 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" aria-label="Email" class="w-11 h-11 grid place-items-center rounded-full hover:bg-brand-50 hover:text-brand-700 transition"><i data-lucide="mail" class="w-4 h-4"></i></a>
+          </div>
+        </article>
+
+        <article class="team-card group bg-white rounded-3xl p-6 shadow-medical lift text-center" data-aos="fade-up" data-aos-delay="80">
+          <div class="relative w-32 h-32 mx-auto overflow-hidden rounded-full">
+            <div class="absolute inset-0 rounded-full bg-brand-100"></div>
+            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80" alt="Dr. Théo Lambert" class="relative w-32 h-32 rounded-full object-cover ring-4 ring-cream group-hover:scale-110 transition duration-500" loading="lazy" decoding="async" width="128" height="128"/>
+          </div>
+          <h3 class="mt-5 font-bold text-lg text-ink">Dr. Théo Lambert</h3>
+          <p class="text-brand-700 text-sm font-semibold" data-i18n="team.m2.spec">Chirurgie · Orthopédie</p>
+          <p class="mt-3 text-sm text-ash/75 leading-relaxed" data-i18n="team.m2.bio">Spécialiste en chirurgie osseuse, formé à Lyon.</p>
+          <div class="mt-4 flex justify-center gap-2 text-ash/75">
+            <a href="#" aria-label="Linkedin" class="w-11 h-11 grid place-items-center rounded-full hover:bg-brand-50 hover:text-brand-700 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" aria-label="Email" class="w-11 h-11 grid place-items-center rounded-full hover:bg-brand-50 hover:text-brand-700 transition"><i data-lucide="mail" class="w-4 h-4"></i></a>
+          </div>
+        </article>
+
+        <article class="team-card group bg-white rounded-3xl p-6 shadow-medical lift text-center" data-aos="fade-up" data-aos-delay="160">
+          <div class="relative w-32 h-32 mx-auto overflow-hidden rounded-full">
+            <div class="absolute inset-0 rounded-full bg-brand-100"></div>
+            <img src="https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?auto=format&fit=crop&w=400&q=80" alt="Dr. Inès Bardet" class="relative w-32 h-32 rounded-full object-cover ring-4 ring-cream group-hover:scale-110 transition duration-500" loading="lazy" decoding="async" width="128" height="128"/>
+          </div>
+          <h3 class="mt-5 font-bold text-lg text-ink">Dr. Inès Bardet</h3>
+          <p class="text-brand-700 text-sm font-semibold" data-i18n="team.m3.spec">Dermatologie · NAC</p>
+          <p class="mt-3 text-sm text-ash/75 leading-relaxed" data-i18n="team.m3.bio">Passionnée par les nouveaux animaux de compagnie.</p>
+          <div class="mt-4 flex justify-center gap-2 text-ash/75">
+            <a href="#" aria-label="Linkedin" class="w-11 h-11 grid place-items-center rounded-full hover:bg-brand-50 hover:text-brand-700 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" aria-label="Email" class="w-11 h-11 grid place-items-center rounded-full hover:bg-brand-50 hover:text-brand-700 transition"><i data-lucide="mail" class="w-4 h-4"></i></a>
+          </div>
+        </article>
+
+        <article class="team-card group bg-white rounded-3xl p-6 shadow-medical lift text-center" data-aos="fade-up" data-aos-delay="240">
+          <div class="relative w-32 h-32 mx-auto overflow-hidden rounded-full">
+            <div class="absolute inset-0 rounded-full bg-brand-100"></div>
+            <img src="https://images.unsplash.com/photo-1612531386530-97286d97c2d2?auto=format&fit=crop&w=400&q=80" alt="Dr. Nora Hadi" class="relative w-32 h-32 rounded-full object-cover ring-4 ring-cream group-hover:scale-110 transition duration-500" loading="lazy" decoding="async" width="128" height="128"/>
+          </div>
+          <h3 class="mt-5 font-bold text-ink">Dr. Nora Hadi</h3>
+          <p class="text-brand-700 text-sm font-semibold" data-i18n="team.m4.spec">Comportement · Médecine douce</p>
+          <p class="mt-3 text-sm text-ash/75 leading-relaxed" data-i18n="team.m4.bio">Approche bienveillante du soin et expertise comportement.</p>
+          <div class="mt-4 flex justify-center gap-2 text-ash/75">
+            <a href="#" aria-label="Linkedin" class="w-11 h-11 grid place-items-center rounded-full hover:bg-brand-50 hover:text-brand-700 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" aria-label="Email" class="w-11 h-11 grid place-items-center rounded-full hover:bg-brand-50 hover:text-brand-700 transition"><i data-lucide="mail" class="w-4 h-4"></i></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== TÉMOIGNAGES -->
+  <section id="temoignages" class="py-28 lg:py-40 bg-cream relative overflow-hidden">
+    <i data-lucide="paw-print" class="paw-deco w-24 h-24 right-[6%] bottom-[8%]" style="--r:18deg"></i>
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 relative">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14 lg:mb-16" data-aos="fade-up">
+        <div>
+          <span class="text-brand-700 text-xs font-bold uppercase tracking-[0.18em]" data-i18n="testimonials.eyebrow">Témoignages</span>
+          <h2 class="section-h2 mt-3 font-extrabold text-ink max-w-xl leading-[1]"><span data-i18n="testimonials.h2.l1">Ils nous font </span><span class="font-serif-it italic text-brand-700" data-i18n="testimonials.h2.trust">confiance.</span></h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="prevT" aria-label="Témoignage précédent" class="w-12 h-12 grid place-items-center rounded-full bg-white border border-black/5 shadow-soft hover:bg-brand-50 hover:text-brand-700 transition"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+          <button id="nextT" aria-label="Témoignage suivant"   class="w-12 h-12 grid place-items-center rounded-full bg-ink text-white shadow-soft hover:bg-brand-700 transition"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+
+      <div id="testimonialTrack" class="grid grid-flow-col auto-cols-[88%] sm:auto-cols-[60%] lg:auto-cols-[32%] gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-3 -mx-2 px-2 scroll-smooth" data-aos="fade-up">
+        <article class="snap-start bg-white rounded-3xl p-7 shadow-soft lift flex flex-col">
+          <i data-lucide="quote" class="w-8 h-8 text-brand-300"></i>
+          <p class="mt-4 text-[1.04rem] text-ink leading-relaxed" data-i18n="testimonials.t1.text">Une équipe d'une douceur incroyable avec notre chat Mochi. Diagnostic posé en 24h, prise en charge irréprochable. On se sent vraiment écouté.</p>
+          <div class="mt-auto pt-6 flex items-center gap-3 border-t border-black/5">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=70" alt="" class="w-12 h-12 rounded-full object-cover" loading="lazy" decoding="async" width="48" height="48"/>
+            <div class="flex-1">
+              <p class="font-bold text-ink text-sm">Marion D.</p>
+              <p class="text-xs text-ash/75">Mochi · Chat européen</p>
+            </div>
+            <div class="flex items-center text-amber-500 stars"><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i></div>
+          </div>
+        </article>
+
+        <article class="snap-start bg-white rounded-3xl p-7 shadow-soft lift flex flex-col">
+          <i data-lucide="quote" class="w-8 h-8 text-brand-300"></i>
+          <p class="mt-4 text-[1.04rem] text-ink leading-relaxed" data-i18n="testimonials.t2.text">Mon labrador a été opéré de la hanche par le Dr. Lambert. Suivi exemplaire, explications claires et un personnel toujours patient. Merci infiniment.</p>
+          <div class="mt-auto pt-6 flex items-center gap-3 border-t border-black/5">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=70" alt="" class="w-12 h-12 rounded-full object-cover" loading="lazy" decoding="async" width="48" height="48"/>
+            <div class="flex-1">
+              <p class="font-bold text-ink text-sm">Julien P.</p>
+              <p class="text-xs text-ash/75">Tibo · Labrador</p>
+            </div>
+            <div class="flex items-center text-amber-500 stars"><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i></div>
+          </div>
+        </article>
+
+        <article class="snap-start bg-white rounded-3xl p-7 shadow-soft lift flex flex-col">
+          <i data-lucide="quote" class="w-8 h-8 text-brand-300"></i>
+          <p class="mt-4 text-[1.04rem] text-ink leading-relaxed" data-i18n="testimonials.t3.text">On vient avec notre lapin Nala depuis 3 ans. C'est rare de trouver un véto NAC aussi compétent et passionné. La clinique est lumineuse, apaisante.</p>
+          <div class="mt-auto pt-6 flex items-center gap-3 border-t border-black/5">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=70" alt="" class="w-12 h-12 rounded-full object-cover" loading="lazy" decoding="async" width="48" height="48"/>
+            <div class="flex-1">
+              <p class="font-bold text-ink text-sm">Camille L.</p>
+              <p class="text-xs text-ash/75">Nala · Lapin nain</p>
+            </div>
+            <div class="flex items-center text-amber-500 stars"><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i></div>
+          </div>
+        </article>
+
+        <article class="snap-start bg-white rounded-3xl p-7 shadow-soft lift flex flex-col">
+          <i data-lucide="quote" class="w-8 h-8 text-brand-300"></i>
+          <p class="mt-4 text-[1.04rem] text-ink leading-relaxed" data-i18n="testimonials.t4.text">Urgences un dimanche soir — accueil immédiat, équipe ultra pro malgré la fatigue. Iggy est rentré à la maison le lendemain. Une clinique qu'on recommande.</p>
+          <div class="mt-auto pt-6 flex items-center gap-3 border-t border-black/5">
+            <img src="https://images.unsplash.com/photo-1463453091185-61582044d556?auto=format&fit=crop&w=200&q=70" alt="" class="w-12 h-12 rounded-full object-cover" loading="lazy" decoding="async" width="48" height="48"/>
+            <div class="flex-1">
+              <p class="font-bold text-ink text-sm">Sofiane M.</p>
+              <p class="text-xs text-ash/75">Iggy · Border collie</p>
+            </div>
+            <div class="flex items-center text-amber-500 stars"><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i><i data-lucide="star" class="fill-current"></i></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Pagination dots + auto-play status -->
+      <div class="mt-6 flex items-center justify-center gap-2.5" id="testimonialDots" aria-label="Pagination des témoignages">
+        <button type="button" class="test-dot is-active" aria-label="Témoignage 1" data-idx="0"></button>
+        <button type="button" class="test-dot" aria-label="Témoignage 2" data-idx="1"></button>
+        <button type="button" class="test-dot" aria-label="Témoignage 3" data-idx="2"></button>
+        <button type="button" class="test-dot" aria-label="Témoignage 4" data-idx="3"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== CTA FINAL -->
+  <section class="py-28 lg:py-40">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <div class="relative rounded-[2.5rem] overflow-hidden bg-gradient-to-br from-brand-700 via-brand-500 to-brand-600 text-white shadow-card paw-bg-deco" data-aos="zoom-in">
+        <div class="grid lg:grid-cols-12 gap-0">
+          <div class="lg:col-span-7 p-8 sm:p-12 lg:p-16 relative z-10">
+            <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur text-white text-xs font-semibold px-3 py-1.5 rounded-full">
+              <i data-lucide="calendar-heart" class="w-3.5 h-3.5"></i> <span data-i18n="cta.chip">Rendez-vous en ligne</span>
+            </span>
+            <h2 class="section-h2 mt-5 font-extrabold leading-[1]">
+              <span data-i18n="cta.h2.l1">Prêt à prendre soin</span><br/><span data-i18n="cta.h2.l2">de votre compagnon ?</span>
+            </h2>
+            <p class="mt-5 text-white/85 max-w-xl text-[1.04rem]" data-i18n="cta.text">Réservez un créneau en moins de 2 minutes. Confirmation par SMS et accueil même pour les NAC.</p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="#contact" class="magnetic inline-flex items-center gap-2 bg-white text-brand-700 font-semibold px-6 py-3.5 rounded-full hover:bg-cream transition shadow-soft">
+                <span data-i18n="cta.btn1">Prendre rendez-vous</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="tel:+33123456789" class="inline-flex items-center gap-2 text-white/95 font-semibold px-6 py-3.5 rounded-full border border-white/30 hover:bg-white/10 transition">
+                <i data-lucide="phone" class="w-4 h-4"></i> 01 23 45 67 89
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-5 relative min-h-[260px] overflow-hidden">
+            <img
+              src="img/reception-golden.png"
+              alt="Golden Retriever accueilli au comptoir de la clinique"
+              class="absolute inset-0 w-full h-full object-cover lg:[mask-image:linear-gradient(to_right,transparent_0%,black_22%,black_100%)] lg:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_22%,black_100%)]"
+              loading="lazy"
+              fetchpriority="low"
+              decoding="async"
+              width="800" height="1000" />
+            <!-- Mobile: top→bottom tint (image visible underneath) -->
+            <div class="lg:hidden absolute inset-0 bg-gradient-to-t from-brand-700/65 via-brand-600/15 to-transparent"></div>
+            <!-- Desktop: green→transparent overlay that meshes with the mask -->
+            <div class="hidden lg:block absolute inset-0 bg-gradient-to-r from-brand-600 via-brand-600/35 to-transparent" style="width:62%"></div>
+          </div>
+        </div>
+        <i data-lucide="paw-print" class="absolute top-6 right-6 w-16 h-16 text-white/15"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== CONTACT -->
+  <section id="contact" class="py-28 lg:py-40 bg-cream/70 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16">
+      <div class="lg:col-span-5" data-aos="fade-right">
+        <span class="text-brand-700 text-xs font-bold uppercase tracking-[0.18em]" data-i18n="contact.eyebrow">Contact</span>
+        <h2 class="section-h2 mt-3 font-extrabold text-ink leading-[1] max-w-md"><span data-i18n="contact.h2.l1">Prenez rendez-vous </span><span class="font-serif-it italic text-brand-700" data-i18n="contact.h2.today">dès aujourd'hui.</span></h2>
+        <p class="mt-5 text-ash/75 text-[1.02rem] max-w-md" data-i18n="contact.text">Écrivez-nous, nous vous répondons sous 2h ouvrées. Pour les urgences vitales, appelez la ligne dédiée 7j/7.</p>
+
+        <ul class="mt-8 space-y-4 text-sm">
+          <li class="flex items-start gap-3">
+            <span class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center shrink-0"><i data-lucide="map-pin" class="w-4 h-4"></i></span>
+            <div><p class="font-semibold text-ink">12 rue du Verger</p><p class="text-ash/70">75011 Paris</p></div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center shrink-0"><i data-lucide="phone" class="w-4 h-4"></i></span>
+            <div><p class="font-semibold text-ink">01 23 45 67 89</p><p class="text-ash/70" data-i18n="contact.emergency">Urgences : 06 12 34 56 78</p></div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-700 grid place-items-center shrink-0"><i data-lucide="clock" class="w-4 h-4"></i></span>
+            <div><p class="font-semibold text-ink" data-i18n="contact.hours.lv">Lun – Ven · 8h – 20h</p><p class="text-ash/70" data-i18n="contact.hours.sat">Sam · 9h – 17h · Urgences 7j/7</p></div>
+          </li>
+        </ul>
+      </div>
+
+      <form id="contactForm" class="lg:col-span-7 bg-white rounded-[2rem] p-7 sm:p-10 shadow-card" data-aos="fade-left" novalidate>
+        <h3 class="text-2xl font-extrabold text-ink" data-i18n="form.title">Demander un rendez-vous</h3>
+        <p class="text-sm text-ash/70 mt-1" data-i18n="form.subtitle">Nous vous recontactons pour confirmer le créneau.</p>
+
+        <div class="mt-6 grid sm:grid-cols-2 gap-4">
+          <label class="block"><span class="text-xs font-semibold text-ash/80" data-i18n="form.name">Votre nom</span>
+            <input required name="name" type="text" autocomplete="name" class="input mt-1.5" placeholder="Marie Dupont" data-i18n-attr="placeholder:form.name.ph" /></label>
+          <label class="block"><span class="text-xs font-semibold text-ash/80" data-i18n="form.phone">Téléphone</span>
+            <input required name="phone" type="tel" autocomplete="tel" class="input mt-1.5" placeholder="06 12 34 56 78" /></label>
+          <label class="block sm:col-span-2"><span class="text-xs font-semibold text-ash/80" data-i18n="form.email">Email</span>
+            <input required name="email" type="email" autocomplete="email" class="input mt-1.5" placeholder="marie@example.com" data-i18n-attr="placeholder:form.email.ph" /></label>
+
+          <!-- Type d'animal - sélection visuelle (radio cards) -->
+          <fieldset class="block sm:col-span-2">
+            <legend class="text-xs font-semibold text-ash/80 mb-2.5" data-i18n="form.pet">Type d'animal</legend>
+            <div id="petPicker" class="grid grid-cols-4 gap-2.5 sm:gap-3" role="radiogroup" aria-label="Type d'animal">
+              <label class="pet-option cursor-pointer">
+                <input type="radio" name="pet" value="Chien" class="sr-only peer" checked>
+                <div class="rounded-2xl border-2 border-neutral-200 peer-checked:border-brand-500 peer-checked:bg-brand-50 peer-checked:shadow-medical p-2.5 sm:p-3 transition-all flex flex-col items-center text-center gap-1.5 hover:border-brand-300 hover:-translate-y-0.5">
+                  <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden ring-2 ring-cream shadow-medical">
+                    <img src="img/beagle-portrait.png" alt="" class="w-full h-full object-cover" loading="lazy" decoding="async" fetchpriority="low" width="64" height="64">
+                  </div>
+                  <span class="text-[0.78rem] font-semibold text-ink" data-i18n="form.pet.dog">Chien</span>
+                </div>
+              </label>
+              <label class="pet-option cursor-pointer">
+                <input type="radio" name="pet" value="Chat" class="sr-only peer">
+                <div class="rounded-2xl border-2 border-neutral-200 peer-checked:border-brand-500 peer-checked:bg-brand-50 peer-checked:shadow-medical p-2.5 sm:p-3 transition-all flex flex-col items-center text-center gap-1.5 hover:border-brand-300 hover:-translate-y-0.5">
+                  <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden ring-2 ring-cream shadow-medical">
+                    <img src="img/vet-cat-persian.png" alt="" class="w-full h-full object-cover" loading="lazy" decoding="async" fetchpriority="low" width="64" height="64">
+                  </div>
+                  <span class="text-[0.78rem] font-semibold text-ink" data-i18n="form.pet.cat">Chat</span>
+                </div>
+              </label>
+              <label class="pet-option cursor-pointer">
+                <input type="radio" name="pet" value="NAC" class="sr-only peer">
+                <div class="rounded-2xl border-2 border-neutral-200 peer-checked:border-brand-500 peer-checked:bg-brand-50 peer-checked:shadow-medical p-2.5 sm:p-3 transition-all flex flex-col items-center text-center gap-1.5 hover:border-brand-300 hover:-translate-y-0.5">
+                  <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden ring-2 ring-cream shadow-medical">
+                    <img src="https://images.unsplash.com/photo-1535241749838-299277b6305f?auto=format&fit=crop&w=200&q=80" alt="" class="w-full h-full object-cover" loading="lazy">
+                  </div>
+                  <span class="text-[0.78rem] font-semibold text-ink" data-i18n="form.pet.exotic">NAC</span>
+                </div>
+              </label>
+              <label class="pet-option cursor-pointer">
+                <input type="radio" name="pet" value="Autre" class="sr-only peer">
+                <div class="rounded-2xl border-2 border-neutral-200 peer-checked:border-brand-500 peer-checked:bg-brand-50 peer-checked:shadow-medical p-2.5 sm:p-3 transition-all flex flex-col items-center text-center gap-1.5 hover:border-brand-300 hover:-translate-y-0.5">
+                  <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden ring-2 ring-cream shadow-medical">
+                    <img src="https://images.unsplash.com/photo-1452570053594-1b985d6ea890?auto=format&fit=crop&w=200&q=80" alt="" class="w-full h-full object-cover" loading="lazy">
+                  </div>
+                  <span class="text-[0.78rem] font-semibold text-ink" data-i18n="form.pet.other">Autre</span>
+                </div>
+              </label>
+            </div>
+          </fieldset>
+
+          <label class="block"><span class="text-xs font-semibold text-ash/80" data-i18n="form.reason">Motif</span>
+            <select name="reason" class="input mt-1.5"><option data-i18n="services.consult.title">Consultation</option><option data-i18n="services.vacc.title">Vaccination</option><option data-i18n="services.surgery.title">Chirurgie</option><option data-i18n="form.reason.urgent">Urgence</option></select></label>
+          <label class="block"><span class="text-xs font-semibold text-ash/80" data-i18n="form.known">Animal connu ?</span>
+            <select name="known" class="input mt-1.5"><option data-i18n="form.known.first">Premier RDV</option><option data-i18n="form.known.regular">Patient régulier</option></select></label>
+          <label class="block sm:col-span-2"><span class="text-xs font-semibold text-ash/80" data-i18n="form.date">Date souhaitée</span>
+            <input name="date" type="datetime-local" class="input mt-1.5" /></label>
+          <label class="block sm:col-span-2"><span class="text-xs font-semibold text-ash/80" data-i18n="form.message">Message (optionnel)</span>
+            <textarea name="message" rows="4" class="input mt-1.5" placeholder="Décrivez les symptômes ou la raison du RDV…" data-i18n-attr="placeholder:form.message.ph"></textarea></label>
+        </div>
+
+        <div class="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p class="text-xs text-ash/75 max-w-sm" data-i18n="form.consent">En envoyant ce formulaire, vous acceptez d'être recontacté par la clinique. Vos données restent confidentielles.</p>
+          <button type="submit" class="magnetic inline-flex items-center justify-center gap-2 bg-ink hover:bg-brand-700 text-white font-semibold px-6 py-3.5 rounded-full shadow-float transition">
+            <span data-i18n="form.submit">Envoyer la demande</span> <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div id="formSuccess" class="hidden mt-5 p-4 rounded-2xl bg-brand-50 border border-brand-100 text-brand-800 text-sm flex items-center gap-2">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          <span data-i18n="form.success">Merci ! Votre demande a bien été envoyée. Nous vous recontactons rapidement.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ====================================================== FOOTER -->
+<footer class="bg-ink text-cream/85 relative overflow-hidden">
+  <i data-lucide="paw-print" class="paw-deco w-32 h-32 right-[3%] bottom-[6%] text-brand-300/15"></i>
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-20 relative">
+    <div class="grid lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4">
+        <a href="#accueil" class="flex items-center gap-2.5">
+          <span class="w-10 h-10 rounded-2xl bg-brand-500 text-white grid place-items-center"><i data-lucide="paw-print" class="w-5 h-5"></i></span>
+          <span class="font-display font-extrabold text-white tracking-tight text-[1.18rem]">Patte & Plume</span>
+        </a>
+        <p class="mt-5 text-white/65 leading-relaxed" data-i18n="footer.tagline">Clinique vétérinaire indépendante, fondée en 2010. Médecine de qualité, dans une ambiance bienveillante.</p>
+
+        <form class="mt-6 flex items-center gap-2 bg-white/10 rounded-full p-1.5 max-w-sm" onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.querySelector('span').textContent='Inscrit ✓'">
+          <input type="email" required placeholder="Votre email" class="flex-1 bg-transparent placeholder:text-white/50 text-white text-sm px-4 py-2 focus:outline-none" aria-label="Email pour newsletter" data-i18n-attr="placeholder:footer.newsletter.ph"/>
+          <button type="submit" class="bg-brand-700 hover:bg-brand-600 transition text-white text-sm font-semibold px-4 py-2 rounded-full"><span data-i18n="footer.newsletter.btn">S'abonner</span></button>
+        </form>
+        <p class="mt-3 text-xs text-white/45" data-i18n="footer.newsletter.caption">Conseils de prévention. Désabonnement en un clic.</p>
+      </div>
+
+      <div class="lg:col-span-2">
+        <h4 class="text-white font-bold text-sm mb-4" data-i18n="footer.col1.title">Services</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="#services" class="text-white/70 hover:text-white transition" data-i18n="services.consult.title">Consultation</a></li>
+          <li><a href="#services" class="text-white/70 hover:text-white transition" data-i18n="services.vacc.title">Vaccination</a></li>
+          <li><a href="#services" class="text-white/70 hover:text-white transition" data-i18n="services.surgery.title">Chirurgie</a></li>
+          <li><a href="#services" class="text-white/70 hover:text-white transition" data-i18n="footer.col1.urgent">Urgences</a></li>
+          <li><a href="#services" class="text-white/70 hover:text-white transition" data-i18n="footer.col1.tele">Téléconsultation</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-2">
+        <h4 class="text-white font-bold text-sm mb-4" data-i18n="footer.col2.title">À propos</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="#apropos"     class="text-white/70 hover:text-white transition" data-i18n="footer.col2.clinic">La clinique</a></li>
+          <li><a href="#equipe"      class="text-white/70 hover:text-white transition" data-i18n="footer.col2.team">Notre équipe</a></li>
+          <li><a href="#temoignages" class="text-white/70 hover:text-white transition" data-i18n="nav.testimonials">Témoignages</a></li>
+          <li><a href="#"            class="text-white/70 hover:text-white transition" data-i18n="footer.col2.jobs">Recrutement</a></li>
+          <li><a href="#"            class="text-white/70 hover:text-white transition" data-i18n="footer.col2.blog">Blog</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-2">
+        <h4 class="text-white font-bold text-sm mb-4" data-i18n="footer.col3.title">Liens utiles</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="#" class="text-white/70 hover:text-white transition" data-i18n="footer.col3.legal">Mentions légales</a></li>
+          <li><a href="#" class="text-white/70 hover:text-white transition" data-i18n="footer.col3.privacy">Confidentialité</a></li>
+          <li><a href="#" class="text-white/70 hover:text-white transition" data-i18n="footer.col3.terms">CGV</a></li>
+          <li><a href="#" class="text-white/70 hover:text-white transition" data-i18n="footer.col3.sitemap">Plan du site</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-2">
+        <h4 class="text-white font-bold text-sm mb-4" data-i18n="nav.contact">Contact</h4>
+        <ul class="space-y-2.5 text-sm text-white/70">
+          <li>12 rue du Verger<br/>75011 Paris</li>
+          <li><a href="tel:+33123456789" class="hover:text-white transition">01 23 45 67 89</a></li>
+          <li><a href="mailto:hello@patte-plume.fr" class="hover:text-white transition">hello@patte-plume.fr</a></li>
+        </ul>
+        <div class="mt-5 flex items-center gap-2">
+          <a href="#" aria-label="Instagram" class="w-11 h-11 grid place-items-center rounded-full bg-white/10 hover:bg-brand-500 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook" class="w-11 h-11 grid place-items-center rounded-full bg-white/10 hover:bg-brand-500 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="TikTok" class="w-11 h-11 grid place-items-center rounded-full bg-white/10 hover:bg-brand-500 transition"><i data-lucide="music-2" class="w-4 h-4"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+      <p class="text-xs text-white/50" data-i18n="footer.copyright">© 2026 Patte & Plume — Tous droits réservés. Conçu avec ♥ pour les compagnons à 4 pattes.</p>
+      <p class="text-xs text-white/50" data-i18n="footer.siret">SIRET 123 456 789 00012 · N° d'agrément 75-001</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky mobile RDV CTA (visible on mobile after Hero scrolled) -->
+<a id="stickyRdv" href="#contact" class="lg:hidden hidden-down fixed bottom-3 inset-x-3 z-40 flex items-center justify-center gap-2 bg-ink text-white font-semibold pt-3.5 rounded-2xl shadow-[0_-4px_24px_rgba(10,42,38,.18),0_18px_40px_-12px_rgba(10,42,38,.45)]" style="min-height:52px">
+  <i data-lucide="calendar-clock" class="w-4 h-4 text-brand-300"></i>
+  <span data-i18n="hero.btn.primary">Prendre rendez-vous</span>
+  <span class="ml-1 text-brand-300 font-normal text-[0.78rem]">4,9★</span>
+</a>
+
+<!-- ============================================================ SCRIPTS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+<script defer>
+  document.addEventListener('DOMContentLoaded', function() {
+
+  // ============================================================
+  // I18N — FR (default) · EN · ES
+  // ============================================================
+  const I18N = {
+    fr: {
+      'nav.home':'Accueil','nav.services':'Services','nav.about':'À propos','nav.team':'Équipe','nav.testimonials':'Témoignages','nav.contact':'Contact','nav.cta':'Prendre RDV','nav.cta.short':'RDV',
+      'hero.badge':'Clinique certifiée — Ordre des Vétérinaires',
+      'hero.h1.l1':"Soins vétérinaires d'",'hero.h1.exception':'exception','hero.h1.l2':'pour vos ','hero.h1.companions':'compagnons.',
+      'hero.subtitle':'Une équipe de vétérinaires passionnés et un plateau médical de pointe — pour des soins doux, rigoureux et profondément humains.',
+      'hero.btn.primary':'Prendre rendez-vous','hero.btn.secondary':'Découvrir la clinique',
+      'hero.live':'En direct · Clinique ouverte','hero.next.eyebrow':'Prochain créneau','hero.next.value':"Aujourd'hui · 14h30",'hero.chip':'Nouveau · Téléconsultation','hero.rating.label':'Note moyenne sur 1 240 avis',
+      'marquee.compassion':'Compassion','marquee.expertise':'Expertise médicale','marquee.kindness':'Bienveillance','marquee.emergency':'Urgences 7j/7','marquee.love':"— et beaucoup d'amour",
+      'services.eyebrow':'Nos services','services.h2.l1':'Tout pour la santé','services.h2.l2':'de votre ','services.h2.companion':'compagnon','services.intro':'De la visite annuelle aux chirurgies complexes — un parcours de soin pensé pour eux, et pour vous.',
+      'services.big.chip':'Programme tout-en-un','services.big.h3.l1':'Programme de soins','services.big.h3.l2':'pour tous les animaux','services.big.text':"Un abonnement annuel transparent : visites incluses, vaccins, bilans seniors, conseils nutrition et accès prioritaire aux urgences.",'services.big.btn1':'Découvrir le programme','services.big.btn2':'Voir les tarifs',
+      'services.consult.title':'Consultation','services.consult.text':'Bilan de santé complet et suivi longitudinal.','services.consult.cta':'En savoir plus',
+      'services.vacc.title':'Vaccination','services.vacc.text':'Calendrier sur-mesure et rappels SMS automatiques.',
+      'services.surgery.title':'Chirurgie','services.surgery.text':'Bloc moderne, anesthésie surveillée, hospitalisation.','services.surgery.info':'Devis gratuit · Paiement en 3×','services.surgery.cta':'Demander un devis',
+      'services.urgent.title':'Urgences 7j/7','services.urgent.text':"Équipe d'astreinte joignable jour et nuit.",
+      'about.eyebrow':'À propos','about.h2.l1':'15 ans à prendre soin de vos ','about.h2.friends':'meilleurs amis.','about.text':"Fondée par la Dr. Camille Roux en 2010, la clinique Patte & Plume réunit une équipe pluridisciplinaire — médecine interne, chirurgie, dentisterie, comportement — au service d'une médecine vétérinaire douce, rigoureuse et profondément humaine.",
+      'about.list.1':'Hospitalisation à la journée','about.list.2':'Imagerie numérique sur place','about.list.3':"Laboratoire d'analyses interne",'about.list.4':'Espaces séparés chiens/chats',
+      'about.sticker':'ans déjà','about.stat1':"Années<br/>d'expérience",'about.stat2':'Animaux<br/>soignés','about.stat3':'Taux de<br/>satisfaction',
+      'team.eyebrow':'Notre équipe','team.h2.l1':'Des visages que vos animaux ','team.h2.know':'connaissent','team.intro':'Quatre vétérinaires, douze auxiliaires de santé animale, une seule philosophie — la médecine au service du bien-être.',
+      'team.m1.spec':'Médecine interne · Direction','team.m1.bio':"Diplômée d'Alfort, passionnée par la médecine féline.",
+      'team.m2.spec':'Chirurgie · Orthopédie','team.m2.bio':'Spécialiste en chirurgie osseuse, formé à Lyon.',
+      'team.m3.spec':'Dermatologie · NAC','team.m3.bio':'Passionnée par les nouveaux animaux de compagnie.',
+      'team.m4.spec':'Comportement · Médecine douce','team.m4.bio':'Approche bienveillante du soin et expertise comportement.',
+      'testimonials.eyebrow':'Témoignages','testimonials.h2.l1':'Ils nous font ','testimonials.h2.trust':'confiance.',
+      'testimonials.t1.text':"Une équipe d'une douceur incroyable avec notre chat Mochi. Diagnostic posé en 24h, prise en charge irréprochable. On se sent vraiment écouté.",
+      'testimonials.t2.text':'Mon labrador a été opéré de la hanche par le Dr. Lambert. Suivi exemplaire, explications claires et un personnel toujours patient. Merci infiniment.',
+      'testimonials.t3.text':"On vient avec notre lapin Nala depuis 3 ans. C'est rare de trouver un véto NAC aussi compétent et passionné. La clinique est lumineuse, apaisante.",
+      'testimonials.t4.text':"Urgences un dimanche soir — accueil immédiat, équipe ultra pro malgré la fatigue. Iggy est rentré à la maison le lendemain. Une clinique qu'on recommande.",
+      'cta.chip':'Rendez-vous en ligne','cta.h2.l1':'Prêt à prendre soin','cta.h2.l2':'de votre compagnon ?','cta.text':'Réservez un créneau en moins de 2 minutes. Confirmation par SMS et accueil même pour les NAC.','cta.btn1':'Prendre rendez-vous',
+      'contact.eyebrow':'Contact','contact.h2.l1':'Prenez rendez-vous ','contact.h2.today':"dès aujourd'hui.",'contact.text':'Écrivez-nous, nous vous répondons sous 2h ouvrées. Pour les urgences vitales, appelez la ligne dédiée 7j/7.','contact.emergency':'Urgences : 06 12 34 56 78','contact.hours.lv':'Lun – Ven · 8h – 20h','contact.hours.sat':'Sam · 9h – 17h · Urgences 7j/7',
+      'form.title':'Demander un rendez-vous','form.subtitle':'Nous vous recontactons pour confirmer le créneau.',
+      'form.name':'Votre nom','form.name.ph':'Marie Dupont','form.phone':'Téléphone','form.email':'Email','form.email.ph':'marie@example.com',
+      'form.pet':"Type d'animal",'form.pet.dog':'Chien','form.pet.cat':'Chat','form.pet.exotic':'NAC','form.pet.other':'Autre',
+      'form.reason':'Motif','form.reason.urgent':'Urgence','form.known':'Animal connu ?','form.known.first':'Premier RDV','form.known.regular':'Patient régulier',
+      'form.date':'Date souhaitée','form.message':'Message (optionnel)','form.message.ph':'Décrivez les symptômes ou la raison du RDV…',
+      'form.consent':"En envoyant ce formulaire, vous acceptez d'être recontacté par la clinique. Vos données restent confidentielles.",'form.submit':'Envoyer la demande','form.success':'Merci ! Votre demande a bien été envoyée. Nous vous recontactons rapidement.',
+      'footer.tagline':"Clinique vétérinaire indépendante, fondée en 2010. Médecine de qualité, dans une ambiance bienveillante.",'footer.newsletter.ph':'Votre email','footer.newsletter.btn':"S'abonner",'footer.newsletter.caption':'Conseils de prévention. Désabonnement en un clic.',
+      'footer.col1.title':'Services','footer.col1.urgent':'Urgences','footer.col1.tele':'Téléconsultation',
+      'footer.col2.title':'À propos','footer.col2.clinic':'La clinique','footer.col2.team':'Notre équipe','footer.col2.jobs':'Recrutement','footer.col2.blog':'Blog',
+      'footer.col3.title':'Liens utiles','footer.col3.legal':'Mentions légales','footer.col3.privacy':'Confidentialité','footer.col3.terms':'CGV','footer.col3.sitemap':'Plan du site',
+      'footer.copyright':'© 2026 Patte & Plume — Tous droits réservés. Conçu avec ♥ pour les compagnons à 4 pattes.','footer.siret':"SIRET 123 456 789 00012 · N° d'agrément 75-001",
+    },
+    en: {
+      'nav.home':'Home','nav.services':'Services','nav.about':'About','nav.team':'Team','nav.testimonials':'Reviews','nav.contact':'Contact','nav.cta':'Book a visit','nav.cta.short':'Book',
+      'hero.badge':'Certified clinic — French Veterinary Order',
+      'hero.h1.l1':'Exceptional ','hero.h1.exception':'veterinary care','hero.h1.l2':'for your ','hero.h1.companions':'companions.',
+      'hero.subtitle':'A team of passionate veterinarians and a state-of-the-art medical facility — for gentle, rigorous, and deeply human care.',
+      'hero.btn.primary':'Book a visit','hero.btn.secondary':'Discover the clinic',
+      'hero.live':'Live · Clinic open','hero.next.eyebrow':'Next slot','hero.next.value':'Today · 2:30 PM','hero.chip':'New · Video consultation','hero.rating.label':'Average rating from 1,240 reviews',
+      'marquee.compassion':'Compassion','marquee.expertise':'Medical expertise','marquee.kindness':'Kindness','marquee.emergency':'Emergencies 7/7','marquee.love':'— and lots of love',
+      'services.eyebrow':'Our services','services.h2.l1':'Complete care','services.h2.l2':'for your ','services.h2.companion':'companion','services.intro':'From annual visits to complex surgeries — a care journey designed for them, and for you.',
+      'services.big.chip':'All-in-one programme','services.big.h3.l1':'Care programme','services.big.h3.l2':'for every animal','services.big.text':'A transparent yearly subscription: included visits, vaccines, senior check-ups, nutrition advice and priority emergency access.','services.big.btn1':'Discover the programme','services.big.btn2':'See pricing',
+      'services.consult.title':'Consultation','services.consult.text':'Full health check-up and long-term follow-up.','services.consult.cta':'Learn more',
+      'services.vacc.title':'Vaccination','services.vacc.text':'Tailored schedule with automatic SMS reminders.',
+      'services.surgery.title':'Surgery','services.surgery.text':'Modern operating room, monitored anaesthesia, hospitalisation.','services.surgery.info':'Free estimate · Pay in 3 instalments','services.surgery.cta':'Request a quote',
+      'services.urgent.title':'24/7 Emergencies','services.urgent.text':'On-call team reachable day and night.',
+      'about.eyebrow':'About','about.h2.l1':'15 years caring for your ','about.h2.friends':'best friends.','about.text':'Founded by Dr. Camille Roux in 2010, Patte & Plume gathers a multidisciplinary team — internal medicine, surgery, dentistry, behaviour — devoted to a gentle, rigorous, and deeply human veterinary practice.',
+      'about.list.1':'Day hospitalisation','about.list.2':'On-site digital imaging','about.list.3':'In-house analysis lab','about.list.4':'Separate cat & dog areas',
+      'about.sticker':'years already','about.stat1':'Years<br/>of experience','about.stat2':'Animals<br/>treated','about.stat3':'Satisfaction<br/>rate',
+      'team.eyebrow':'Our team','team.h2.l1':'Faces your pets ','team.h2.know':'know','team.intro':'Four veterinarians, twelve animal health assistants, one shared philosophy — medicine in service of wellbeing.',
+      'team.m1.spec':'Internal medicine · Director','team.m1.bio':'Alfort graduate, passionate about feline medicine.',
+      'team.m2.spec':'Surgery · Orthopaedics','team.m2.bio':'Bone surgery specialist, trained in Lyon.',
+      'team.m3.spec':'Dermatology · Exotics','team.m3.bio':'Passionate about exotic pets and small mammals.',
+      'team.m4.spec':'Behaviour · Gentle medicine','team.m4.bio':'Caring approach to treatment and behavioural expertise.',
+      'testimonials.eyebrow':'Reviews','testimonials.h2.l1':'They ','testimonials.h2.trust':'trust us.',
+      'testimonials.t1.text':'An incredibly gentle team with our cat Mochi. Diagnosis made in 24h, flawless care. We truly felt heard.',
+      'testimonials.t2.text':'My labrador had hip surgery with Dr. Lambert. Exemplary follow-up, clear explanations, and a patient staff. Thank you so much.',
+      'testimonials.t3.text':"We've been bringing our rabbit Nala for 3 years. Rarely have we met an exotic-pet vet so skilled and passionate. The clinic is bright and soothing.",
+      'testimonials.t4.text':'Emergency on a Sunday evening — immediate care, ultra-pro team despite the late hour. Iggy came home the next day. A clinic we recommend.',
+      'cta.chip':'Online booking','cta.h2.l1':'Ready to care for','cta.h2.l2':'your companion?','cta.text':'Book a slot in under 2 minutes. SMS confirmation and welcome for exotic pets too.','cta.btn1':'Book a visit',
+      'contact.eyebrow':'Contact','contact.h2.l1':'Book a visit ','contact.h2.today':'today.','contact.text':'Write to us, we reply within 2 working hours. For life-threatening emergencies, call the dedicated 24/7 line.','contact.emergency':'Emergencies: +33 6 12 34 56 78','contact.hours.lv':'Mon – Fri · 8 AM – 8 PM','contact.hours.sat':'Sat · 9 AM – 5 PM · Emergencies 24/7',
+      'form.title':'Request an appointment','form.subtitle':'We will get back to confirm your slot.',
+      'form.name':'Your name','form.name.ph':'Mary Smith','form.phone':'Phone','form.email':'Email','form.email.ph':'mary@example.com',
+      'form.pet':'Pet type','form.pet.dog':'Dog','form.pet.cat':'Cat','form.pet.exotic':'Exotic','form.pet.other':'Other',
+      'form.reason':'Reason','form.reason.urgent':'Emergency','form.known':'New patient?','form.known.first':'First visit','form.known.regular':'Regular patient',
+      'form.date':'Preferred date','form.message':'Message (optional)','form.message.ph':'Describe symptoms or reason for the visit…',
+      'form.consent':'By submitting this form, you agree to be contacted by the clinic. Your data stays confidential.','form.submit':'Send request','form.success':'Thank you! Your request has been sent. We will reach out shortly.',
+      'footer.tagline':'Independent veterinary clinic, founded in 2010. Quality care in a caring atmosphere.','footer.newsletter.ph':'Your email','footer.newsletter.btn':'Subscribe','footer.newsletter.caption':'Prevention tips. Unsubscribe in one click.',
+      'footer.col1.title':'Services','footer.col1.urgent':'Emergencies','footer.col1.tele':'Video consult',
+      'footer.col2.title':'About','footer.col2.clinic':'The clinic','footer.col2.team':'Our team','footer.col2.jobs':'Careers','footer.col2.blog':'Blog',
+      'footer.col3.title':'Resources','footer.col3.legal':'Legal notice','footer.col3.privacy':'Privacy','footer.col3.terms':'Terms','footer.col3.sitemap':'Sitemap',
+      'footer.copyright':'© 2026 Patte & Plume — All rights reserved. Built with ♥ for our 4-legged companions.','footer.siret':'SIRET 123 456 789 00012 · Permit No. 75-001',
+    },
+    es: {
+      'nav.home':'Inicio','nav.services':'Servicios','nav.about':'Sobre nosotros','nav.team':'Equipo','nav.testimonials':'Opiniones','nav.contact':'Contacto','nav.cta':'Pedir cita','nav.cta.short':'Cita',
+      'hero.badge':'Clínica certificada — Colegio de Veterinarios',
+      'hero.h1.l1':'Atención veterinaria de ','hero.h1.exception':'excelencia','hero.h1.l2':'para tus ','hero.h1.companions':'compañeros.',
+      'hero.subtitle':'Un equipo de veterinarios apasionados y un equipamiento médico puntero — para cuidados suaves, rigurosos y profundamente humanos.',
+      'hero.btn.primary':'Pedir cita','hero.btn.secondary':'Descubrir la clínica',
+      'hero.live':'En directo · Clínica abierta','hero.next.eyebrow':'Próxima cita','hero.next.value':'Hoy · 14:30','hero.chip':'Nuevo · Teleconsulta','hero.rating.label':'Nota media sobre 1.240 reseñas',
+      'marquee.compassion':'Compasión','marquee.expertise':'Experiencia médica','marquee.kindness':'Amabilidad','marquee.emergency':'Urgencias 7d/7','marquee.love':'— y mucho cariño',
+      'services.eyebrow':'Nuestros servicios','services.h2.l1':'Todo para la salud','services.h2.l2':'de tu ','services.h2.companion':'compañero','services.intro':'Desde la visita anual hasta cirugías complejas — un recorrido pensado para ellos y para ti.',
+      'services.big.chip':'Programa todo-en-uno','services.big.h3.l1':'Programa de cuidados','services.big.h3.l2':'para todos los animales','services.big.text':'Una suscripción anual transparente: visitas incluidas, vacunas, chequeos seniors, consejos de nutrición y acceso prioritario a urgencias.','services.big.btn1':'Descubrir el programa','services.big.btn2':'Ver tarifas',
+      'services.consult.title':'Consulta','services.consult.text':'Chequeo completo y seguimiento a largo plazo.','services.consult.cta':'Saber más',
+      'services.vacc.title':'Vacunación','services.vacc.text':'Calendario a medida y recordatorios SMS automáticos.',
+      'services.surgery.title':'Cirugía','services.surgery.text':'Quirófano moderno, anestesia monitorizada, hospitalización.','services.surgery.info':'Presupuesto gratis · Pago en 3×','services.surgery.cta':'Pedir presupuesto',
+      'services.urgent.title':'Urgencias 7d/7','services.urgent.text':'Equipo de guardia disponible día y noche.',
+      'about.eyebrow':'Sobre nosotros','about.h2.l1':'15 años cuidando a tus ','about.h2.friends':'mejores amigos.','about.text':'Fundada por la Dra. Camille Roux en 2010, la clínica Patte & Plume reúne un equipo multidisciplinar — medicina interna, cirugía, odontología, comportamiento — al servicio de una medicina veterinaria suave, rigurosa y profundamente humana.',
+      'about.list.1':'Hospitalización diurna','about.list.2':'Imágenes digitales in situ','about.list.3':'Laboratorio de análisis interno','about.list.4':'Espacios separados perros/gatos',
+      'about.sticker':'años ya','about.stat1':'Años de<br/>experiencia','about.stat2':'Animales<br/>atendidos','about.stat3':'Tasa de<br/>satisfacción',
+      'team.eyebrow':'Nuestro equipo','team.h2.l1':'Caras que tus animales ','team.h2.know':'reconocen','team.intro':'Cuatro veterinarios, doce auxiliares de salud animal, una única filosofía — la medicina al servicio del bienestar.',
+      'team.m1.spec':'Medicina interna · Dirección','team.m1.bio':'Diplomada en Alfort, apasionada por la medicina felina.',
+      'team.m2.spec':'Cirugía · Ortopedia','team.m2.bio':'Especialista en cirugía ósea, formado en Lyon.',
+      'team.m3.spec':'Dermatología · Exóticos','team.m3.bio':'Apasionada por los nuevos animales de compañía.',
+      'team.m4.spec':'Comportamiento · Medicina suave','team.m4.bio':'Enfoque cariñoso del cuidado y experiencia en comportamiento.',
+      'testimonials.eyebrow':'Opiniones','testimonials.h2.l1':'Confían ','testimonials.h2.trust':'en nosotros.',
+      'testimonials.t1.text':'Un equipo de una dulzura increíble con nuestro gato Mochi. Diagnóstico en 24h, atención impecable. Nos sentimos realmente escuchados.',
+      'testimonials.t2.text':'A mi labrador le operaron de la cadera con el Dr. Lambert. Seguimiento ejemplar, explicaciones claras y un personal siempre paciente. Mil gracias.',
+      'testimonials.t3.text':'Venimos con nuestra coneja Nala desde hace 3 años. Es raro encontrar un veterinario de exóticos tan competente y apasionado. La clínica es luminosa y apaciguante.',
+      'testimonials.t4.text':'Urgencias un domingo por la noche — atención inmediata, equipo ultra pro pese al cansancio. Iggy volvió a casa al día siguiente. Una clínica que recomendamos.',
+      'cta.chip':'Reserva en línea','cta.h2.l1':'¿Listo para cuidar','cta.h2.l2':'de tu compañero?','cta.text':'Reserva un horario en menos de 2 minutos. Confirmación por SMS y acogida también para exóticos.','cta.btn1':'Pedir cita',
+      'contact.eyebrow':'Contacto','contact.h2.l1':'Pide cita ','contact.h2.today':'hoy mismo.','contact.text':'Escríbenos, respondemos en menos de 2 horas laborables. Para urgencias vitales, llama a la línea dedicada 7d/7.','contact.emergency':'Urgencias: +33 6 12 34 56 78','contact.hours.lv':'Lun – Vie · 8h – 20h','contact.hours.sat':'Sáb · 9h – 17h · Urgencias 7d/7',
+      'form.title':'Pedir una cita','form.subtitle':'Te contactamos para confirmar el horario.',
+      'form.name':'Tu nombre','form.name.ph':'María García','form.phone':'Teléfono','form.email':'Email','form.email.ph':'maria@ejemplo.com',
+      'form.pet':'Tipo de animal','form.pet.dog':'Perro','form.pet.cat':'Gato','form.pet.exotic':'Exótico','form.pet.other':'Otro',
+      'form.reason':'Motivo','form.reason.urgent':'Urgencia','form.known':'¿Animal conocido?','form.known.first':'Primera visita','form.known.regular':'Paciente habitual',
+      'form.date':'Fecha deseada','form.message':'Mensaje (opcional)','form.message.ph':'Describe síntomas o motivo de la cita…',
+      'form.consent':'Al enviar este formulario, aceptas ser contactado por la clínica. Tus datos son confidenciales.','form.submit':'Enviar solicitud','form.success':'¡Gracias! Tu solicitud ha sido enviada. Te contactaremos en breve.',
+      'footer.tagline':'Clínica veterinaria independiente, fundada en 2010. Medicina de calidad en un ambiente cercano.','footer.newsletter.ph':'Tu email','footer.newsletter.btn':'Suscribirse','footer.newsletter.caption':'Consejos de prevención. Cancelar suscripción con un clic.',
+      'footer.col1.title':'Servicios','footer.col1.urgent':'Urgencias','footer.col1.tele':'Teleconsulta',
+      'footer.col2.title':'Sobre nosotros','footer.col2.clinic':'La clínica','footer.col2.team':'Nuestro equipo','footer.col2.jobs':'Empleo','footer.col2.blog':'Blog',
+      'footer.col3.title':'Enlaces útiles','footer.col3.legal':'Aviso legal','footer.col3.privacy':'Privacidad','footer.col3.terms':'Términos','footer.col3.sitemap':'Mapa del sitio',
+      'footer.copyright':'© 2026 Patte & Plume — Todos los derechos reservados. Hecho con ♥ para nuestros compañeros de 4 patas.','footer.siret':'SIRET 123 456 789 00012 · N.º de licencia 75-001',
+    }
+  };
+
+  function applyLang(lang) {
+    if (!I18N[lang]) lang = 'fr';
+    const dict = I18N[lang];
+    // Translate text content
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      const val = dict[key];
+      if (val == null) return;
+      // Some labels contain <br/> — respect HTML
+      if (el.hasAttribute('data-i18n-html') || /<br\/?>|<\w+/.test(val)) el.innerHTML = val;
+      else el.textContent = val;
+    });
+    // Translate attributes (placeholder, aria-label, etc.)
+    document.querySelectorAll('[data-i18n-attr]').forEach(el => {
+      el.getAttribute('data-i18n-attr').split(',').forEach(pair => {
+        const [attr, key] = pair.split(':').map(s => s.trim());
+        if (dict[key] != null) el.setAttribute(attr, dict[key]);
+      });
+    });
+    // Update lang buttons aria-pressed + html lang + dropdown label
+    document.querySelectorAll('[data-lang]').forEach(btn => {
+      btn.setAttribute('aria-pressed', btn.dataset.lang === lang ? 'true' : 'false');
+    });
+    const labelEl = document.getElementById('langCurrentLabel');
+    if (labelEl) labelEl.textContent = lang.toUpperCase();
+    document.documentElement.lang = lang;
+    try { localStorage.setItem('clinic-lang', lang); } catch(_){}
+  }
+
+  // Initialise lang
+  const savedLang = (() => { try { return localStorage.getItem('clinic-lang'); } catch(_){ return null; } })();
+  const initialLang = savedLang || (navigator.language || 'fr').slice(0,2).toLowerCase();
+  applyLang(['fr','en','es'].includes(initialLang) ? initialLang : 'fr');
+
+  // Lang dropdown toggle + outside click + ESC
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const langMenu = document.getElementById('langMenu');
+  function closeLangMenu() {
+    if (!langMenu) return;
+    langMenu.classList.remove('is-open');
+    langToggleBtn?.setAttribute('aria-expanded', 'false');
+  }
+  function openLangMenu() {
+    if (!langMenu) return;
+    langMenu.classList.add('is-open');
+    langToggleBtn?.setAttribute('aria-expanded', 'true');
+  }
+  langToggleBtn?.addEventListener('click', e => {
+    e.stopPropagation();
+    const open = langMenu.classList.contains('is-open');
+    open ? closeLangMenu() : openLangMenu();
+  });
+  document.addEventListener('click', e => {
+    if (langMenu && !langMenu.contains(e.target) && !langToggleBtn?.contains(e.target)) closeLangMenu();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLangMenu(); });
+
+  // Lang switcher click — applies lang + closes dropdown
+  document.querySelectorAll('[data-lang]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      applyLang(btn.dataset.lang);
+      closeLangMenu();
+    });
+  });
+
+  // Icons
+  lucide.createIcons();
+
+  // AOS — désactivé sur mobile (< 640px) pour éviter le jank
+  AOS.init({
+    once: true,
+    duration: 800,
+    easing: 'ease-out-cubic',
+    offset: 80,
+    disable: function() { return window.innerWidth < 640; }
+  });
+
+  // Déclarations globales (utilisées dans plusieurs blocs ci-dessous)
+  const isTouch = matchMedia('(hover: none)').matches;
+  const prefersReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Scroll progress
+  const progress = document.getElementById('progress');
+  function updateProgress() {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  document.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  let menuOpen = false;
+  menuBtn.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('menu-open', menuOpen);
+    mobileMenu.classList.toggle('menu-closed', !menuOpen);
+    menuBtn.setAttribute('aria-expanded', menuOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menuOpen = false;
+    mobileMenu.classList.add('menu-closed');
+    mobileMenu.classList.remove('menu-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Active nav on scroll
+  const sections = ['accueil','services','apropos','equipe','temoignages','contact'];
+  const navLinks = document.querySelectorAll('header .nav-link');
+  const navObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(id => { const el = document.getElementById(id); if (el) navObs.observe(el); });
+
+  // Counters (skip animation when reduced motion is preferred)
+  document.querySelectorAll('[data-counter]').forEach(el => {
+    const target = parseInt(el.dataset.counter, 10);
+    if (prefersReduce) { el.textContent = target; return; }
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const start = performance.now(), dur = 1500;
+          function tick(now) {
+            const t = Math.min((now - start) / dur, 1);
+            el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+            if (t < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+          obs.unobserve(el);
+        }
+      });
+    }, { threshold: 0.4 });
+    obs.observe(el);
+  });
+
+  // Image reveal
+  document.querySelectorAll('.reveal-img').forEach(img => {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+    }, { threshold: 0.25 });
+    obs.observe(img);
+  });
+
+  // Magnetic buttons (rAF throttled, skipped on touch devices)
+  if (!isTouch && !prefersReduce) {
+    document.querySelectorAll('.magnetic').forEach(btn => {
+      let raf = null, rect = null;
+      btn.addEventListener('mouseenter', () => { rect = btn.getBoundingClientRect(); });
+      btn.addEventListener('mousemove', e => {
+        if (raf || !rect) return;
+        raf = requestAnimationFrame(() => {
+          const x = e.clientX - rect.left - rect.width/2;
+          const y = e.clientY - rect.top  - rect.height/2;
+          btn.style.transform = `translate3d(${x*0.15}px,${y*0.25}px,0)`;
+          raf = null;
+        });
+      });
+      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; rect = null; });
+    });
+  }
+
+  // Ripple coordinates for btn-ripple
+  document.querySelectorAll('.btn-ripple').forEach(btn => {
+    btn.addEventListener('mousedown', e => {
+      const r = btn.getBoundingClientRect();
+      btn.style.setProperty('--rx', (e.clientX - r.left) + 'px');
+      btn.style.setProperty('--ry', (e.clientY - r.top)  + 'px');
+    });
+  });
+
+  // URL hash motif pre-select  (e.g. #contact?motif=Chirurgie)
+  function applyMotifFromHash() {
+    const raw = location.hash || '';
+    const m = raw.match(/motif=([^&]+)/i);
+    if (m) {
+      const sel = document.querySelector('[name="reason"]');
+      if (sel) {
+        const val = decodeURIComponent(m[1]);
+        const opt = Array.from(sel.options).find(o => o.value === val || o.text === val);
+        if (opt) sel.value = opt.value;
+        document.getElementById('contact')?.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    }
+  }
+  applyMotifFromHash();
+  window.addEventListener('hashchange', applyMotifFromHash);
+
+  // Sticky mobile CTA — show after Hero is scrolled past
+  const sticky = document.getElementById('stickyRdv');
+  if (sticky) {
+    const hero = document.querySelector('main > section');
+    const heroObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        sticky.classList.toggle('hidden-down', e.isIntersecting);
+      });
+    }, { rootMargin: '-30% 0px 0px 0px' });
+    if (hero) heroObs.observe(hero);
+    // Hide when contact section is in view (already on form)
+    const contact = document.getElementById('contact');
+    if (contact) {
+      const cObs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) sticky.classList.add('hidden-down'); });
+      }, { threshold: 0.15 });
+      cObs.observe(contact);
+    }
+  }
+
+  // Testimonials — auto-rotation + dots + active state + pause on interact
+  const track = document.getElementById('testimonialTrack');
+  const dotsWrap = document.getElementById('testimonialDots');
+  const cards = track ? Array.from(track.children) : [];
+  const dots = dotsWrap ? Array.from(dotsWrap.children) : [];
+  let testIdx = 0, autoTimer = null;
+  const AUTO_MS = 5500;
+
+  function setActive(idx) {
+    testIdx = (idx + cards.length) % cards.length;
+    cards.forEach((c, i) => c.classList.toggle('is-active', i === testIdx));
+    dots.forEach((d, i) => d.classList.toggle('is-active', i === testIdx));
+    const card = cards[testIdx];
+    if (card) {
+      const left = card.offsetLeft - track.offsetLeft - (track.clientWidth - card.clientWidth) / 2;
+      track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+    }
+  }
+  function startAuto() {
+    if (prefersReduce || autoTimer) return;
+    autoTimer = setInterval(() => setActive(testIdx + 1), AUTO_MS);
+  }
+  function stopAuto() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+  function pauseAndResume(ms = 8000) { stopAuto(); setTimeout(startAuto, ms); }
+
+  if (cards.length) {
+    setActive(0);
+    startAuto();
+    track.addEventListener('mouseenter', stopAuto);
+    track.addEventListener('mouseleave', startAuto);
+    track.addEventListener('touchstart', () => pauseAndResume(10000), { passive: true });
+
+    document.getElementById('prevT').addEventListener('click', () => { setActive(testIdx - 1); pauseAndResume(); });
+    document.getElementById('nextT').addEventListener('click', () => { setActive(testIdx + 1); pauseAndResume(); });
+    dots.forEach(d => d.addEventListener('click', () => { setActive(parseInt(d.dataset.idx, 10)); pauseAndResume(); }));
+
+    // Update dots when user scrolls manually
+    let scrollDebounce = null;
+    track.addEventListener('scroll', () => {
+      clearTimeout(scrollDebounce);
+      scrollDebounce = setTimeout(() => {
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let bestI = 0, bestD = Infinity;
+        cards.forEach((c, i) => {
+          const cCenter = c.offsetLeft + c.clientWidth / 2 - track.offsetLeft;
+          const d = Math.abs(cCenter - center);
+          if (d < bestD) { bestD = d; bestI = i; }
+        });
+        if (bestI !== testIdx) {
+          testIdx = bestI;
+          cards.forEach((c, i) => c.classList.toggle('is-active', i === testIdx));
+          dots.forEach((d, i) => d.classList.toggle('is-active', i === testIdx));
+        }
+      }, 120);
+    }, { passive: true });
+  }
+
+  // Pet picker — keyboard arrow nav + announce change
+  const petPicker = document.getElementById('petPicker');
+  if (petPicker) {
+    const radios = Array.from(petPicker.querySelectorAll('input[type=radio]'));
+    petPicker.addEventListener('keydown', e => {
+      if (!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)) return;
+      e.preventDefault();
+      const cur = radios.findIndex(r => r.checked);
+      const next = e.key === 'ArrowLeft' || e.key === 'ArrowUp'
+        ? (cur - 1 + radios.length) % radios.length
+        : (cur + 1) % radios.length;
+      radios[next].checked = true; radios[next].focus();
+    });
+  }
+
+  // Form
+  document.getElementById('contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.currentTarget;
+    let ok = true;
+    ['name','phone','email'].forEach(n => {
+      const inp = f.querySelector(`[name="${n}"]`);
+      if (!inp.value.trim()) { inp.style.borderColor = '#e23'; ok = false; setTimeout(()=>inp.style.borderColor='',1800); }
+    });
+    if (!ok) return;
+    document.getElementById('formSuccess').classList.remove('hidden');
+    f.reset();
+    setTimeout(() => document.getElementById('formSuccess').classList.add('hidden'), 5000);
+  });
+
+  }); // end DOMContentLoaded
+</script>
+
+</body>
+</html>
